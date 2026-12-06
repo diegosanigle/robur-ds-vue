@@ -1,6 +1,7 @@
 // Revisa un trozo de interfaz (una plantilla o un componente de Vue) contra el sistema. No ejecuta el código: lo lee.
 // Lo usan el MCP (validate_code), la comprobación de uso (check-usage) y los evals.
 // `data` es el contenido de mcp/data.json.
+import { numberFormatIssues } from './numbers.mjs'
 
 const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Chip o Tabs', textarea: 'Input', dialog: 'Sheet' }
 const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke)-(.+)$/
@@ -47,6 +48,9 @@ export function validate(code, data, { level = 'screen' } = {}) {
       add('unknown-class', 'error', `La clase "${cls}" no existe en el sistema. Consulta get_tokens.`, literal.index)
     }
   }
+
+  // 3. Cifras con formato español. También en los componentes: un gráfico enseña cifras.
+  for (const { message, index } of numberFormatIssues(code)) add('number-format', 'error', message, index)
   if (level === 'component') return issues
 
   // De un componente .vue, lo que sigue solo mira la plantilla: en el script, `ref<Tipo>()` parece una etiqueta.
@@ -54,12 +58,12 @@ export function validate(code, data, { level = 'screen' } = {}) {
   const template = start === -1 ? code : code.slice(start, code.lastIndexOf('</template>') === -1 ? undefined : code.lastIndexOf('</template>'))
   const at = (index) => (start === -1 ? index : index + start)
 
-  // 3. Controles dibujados a mano.
+  // 4. Controles dibujados a mano.
   for (const m of template.matchAll(/<(button|input|select|textarea|dialog)[\s>/]/g)) {
     add('no-raw-control', 'error', `<${m[1]}> dibujado a mano: usa ${RAW[m[1]]}.`, at(m.index))
   }
 
-  // 4. Piezas, props y eventos que no existen.
+  // 5. Piezas, props y eventos que no existen.
   const local = new Set([...code.matchAll(/import\s+([A-Z]\w*)\s+from\s+['"]\.{1,2}\/[^'"]*\.vue['"]/g)].map((m) => m[1]))
   for (const m of template.matchAll(/<([A-Z]\w*|[a-z]+(?:-[a-z]+)+)((?:\s+[:@#]?[\w.:-]+(?:=(?:"[^"]*"|'[^']*'))?)*)\s*\/?>/g)) {
     // En Vue una pieza se puede escribir <StatCard> o <stat-card>.
@@ -100,14 +104,14 @@ export function validate(code, data, { level = 'screen' } = {}) {
     }
   }
 
-  // 5. Reglas de composición que se pueden contar.
+  // 6. Reglas de composición que se pueden contar.
   const tags = (name) => [...template.matchAll(new RegExp(`<${name}\\b([^>]*)>`, 'g'))].map((m) => m[1])
   const primaries = tags('Button').filter((a) => !/variant=/.test(a) || /variant=["']primary/.test(a)).length
   if (primaries > 1) add('one-primary', 'warning', `Hay ${primaries} botones primary. La regla es uno por pantalla.`)
   const inverse = [...tags('Card'), ...tags('StatCard')].filter((a) => /variant=["']inverse/.test(a)).length
   if (inverse > 1) add('one-inverse', 'warning', `Hay ${inverse} tarjetas inverse. La regla es como mucho una por pantalla.`)
 
-  // 6. Textos: Robur registra, no juzga.
+  // 7. Textos: Robur registra, no juzga.
   for (const m of template.matchAll(/>([^<>{}]+)</g)) {
     const found = BLAME.exec(m[1])
     if (found) add('neutral-copy', 'warning', `Texto "${m[1].trim()}": "${found[0]}" suena a meta, a fallo o a exclamación. Robur registra, no juzga.`, at(m.index))

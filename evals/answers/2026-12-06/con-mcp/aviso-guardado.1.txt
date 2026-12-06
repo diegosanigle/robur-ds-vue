@@ -1,0 +1,22 @@
+Falta una pieza: el catálogo de Robur DS no tiene ningún aviso temporal (Toast o Snackbar). No lo he dibujado a mano porque las reglas prohíben inventar piezas o estilos propios.
+
+Piezas que he revisado y por qué no sirven:
+- Sheet: es una hoja modal para un detalle o una tarea corta. Bloquea la pantalla y no está pensada para desaparecer sola.
+- Card: es una superficie estática, sin comportamiento de aviso. No tiene posición flotante, rol de estado ni cierre automático.
+- ConfirmSheet: pide confirmación antes de acciones irreversibles. No sirve para avisar de algo que ya ha pasado.
+
+Propuesta: añadir un componente `Toast`.
+- Props:
+  - `message` (string, obligatoria).
+  - `open` (boolean).
+  - `duration` (número en ms, por defecto 4000).
+  - `onClose` (evento `close`, que se emite al agotarse el tiempo).
+- Aspecto: posición anclada sobre la `BottomNav`, con tokens de superficie y texto ya existentes.
+- Accesibilidad: `role="status"` y `aria-live="polite"`, sin robar el foco. Si el usuario tiene `prefers-reduced-motion`, sin animación.
+- Reglas:
+  - Solo confirma hechos, sin lenguaje de meta ni de juicio.
+  - Un único aviso a la vez.
+  - No lleva acciones obligatorias.
+- Texto de ejemplo: «Sesión guardada».
+
+Cuando exista, el componente de la tarea será un `Toast` con `message="Sesión guardada"` que se abre al emitirse `save` desde `SessionLog`.

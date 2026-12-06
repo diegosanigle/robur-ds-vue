@@ -1,10 +1,12 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-12-06",
   "model": "sonnet",
   "passes": 1,
   "cases": 12,
   "conditions": {
     "sin-sistema": {
+      "date": "2026-11-21",
+      "passes": 1,
       "passed": 0,
       "total": 12,
       "rate": 0,
@@ -216,6 +218,8 @@
       ]
     },
     "con-reglas": {
+      "date": "2026-11-21",
+      "passes": 1,
       "passed": 9,
       "total": 12,
       "rate": 75,
@@ -414,6 +418,8 @@
       ]
     },
     "con-mcp": {
+      "date": "2026-12-06",
+      "passes": 1,
       "passed": 12,
       "total": 12,
       "rate": 100,
@@ -429,7 +435,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0430106
+              "cost": 0.0431084
             }
           ]
         },
@@ -444,7 +450,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0596001
+              "cost": 0.0678874
             }
           ]
         },
@@ -458,8 +464,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 4,
-              "cost": 0.0398454
+              "turns": 5,
+              "cost": 0.056231300000000005
             }
           ]
         },
@@ -473,8 +479,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 6,
-              "cost": 0.0476346
+              "turns": 5,
+              "cost": 0.050451699999999995
             }
           ]
         },
@@ -488,8 +494,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 5,
-              "cost": 0.0432907
+              "turns": 7,
+              "cost": 0.0550919
             }
           ]
         },
@@ -503,8 +509,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 7,
-              "cost": 0.0702115
+              "turns": 6,
+              "cost": 0.0661727
             }
           ]
         },
@@ -518,8 +524,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 2,
-              "cost": 0.030594499999999997
+              "turns": 3,
+              "cost": 0.0378953
             }
           ]
         },
@@ -534,7 +540,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0428497
+              "cost": 0.0416923
             }
           ]
         },
@@ -549,7 +555,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.038972200000000005
+              "cost": 0.0386034
             }
           ]
         },
@@ -564,7 +570,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.045343999999999995
+              "cost": 0.04567
             }
           ]
         },
@@ -579,7 +585,7 @@
               "failures": [],
               "rules": [],
               "turns": 13,
-              "cost": 0.10801569999999999
+              "cost": 0.1093442
             }
           ]
         },
@@ -594,12 +600,11 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.060202399999999996
+              "cost": 0.058584399999999995
             }
           ]
         }
       ]
     }
-  },
-  "graded": "evals/answers/2026-11-21"
+  }
 }

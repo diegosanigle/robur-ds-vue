@@ -4,7 +4,7 @@ import history from '../../metrics/history.json'
 import metrics from '../../metrics/latest.json'
 import { Card, StatCard } from '..'
 
-const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES'))
+const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES', { useGrouping: true }))
 const section = 'flex flex-col gap-4'
 const grid = 'grid grid-cols-2 gap-4 md:grid-cols-4'
 const evals = metrics.evals

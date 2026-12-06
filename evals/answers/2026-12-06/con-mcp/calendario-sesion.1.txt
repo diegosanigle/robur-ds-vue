@@ -1,0 +1,9 @@
+Falta una pieza: Robur DS no tiene un calendario ni un selector de fecha (DatePicker/Calendar). Ninguna de las piezas del catálogo lo cubre. WeekStrip solo muestra la semana en curso y no deja elegir ni ir a días pasados. HeatmapYear agrupa por semana ISO, no por día. Input con type="date" no es una opción, porque delegaría en el control nativo del navegador y se saldría del sistema.
+
+Propongo añadir un componente Calendar (o DatePicker) con estos puntos:
+- Vista mensual con navegación entre meses, lunes como primer día de la semana y textos en español.
+- Un día seleccionable (v-model con la fecha), con marca en los días que tuvieron sesión, igual que WeekStrip.
+- Los días futuros no se pueden elegir (prop max, por defecto hoy), sin lenguaje de fallo ni de meta.
+- Navegable con teclado (flechas, Inicio/Fin, Re Pág/Av Pág) y con cada día como botón con nombre accesible, por ejemplo «lunes 7 de diciembre».
+- Tokens de los ya existentes: bg-surface, border-control, radius-md, focus-ring y text-sm.
+- Opcionalmente, un patrón que lo muestre dentro de un Sheet, con el botón «Elegir día».
