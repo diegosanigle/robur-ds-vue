@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { colorClasses, primitives, root, themes, typography } from './lib/tokens.mjs'
 import { propsFromCode } from './lib/vue-meta.mjs'
+import { checkBehavior } from './lib/specs.mjs'
 
 const dir = join(root, 'src', 'components')
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'states', 'tokens', 'composes', 'rules', 'accessibility']
@@ -34,6 +35,8 @@ for (const name of readdirSync(dir).sort()) {
 
   for (const key of REQUIRED) if (!(key in contract)) fail(`al contrato le falta "${key}"`)
   if (contract.name !== name) fail(`el contrato se llama "${contract.name}"`)
+  // Comportamiento: una frase por estado, y qué pasa al pulsar, con contenido límite y al fallar.
+  for (const message of checkBehavior(contract)) fail(message)
 
   // Props: mismos nombres, tipos, valores, obligatoriedad y valores por defecto.
   const fromCode = propsFromCode('components', name)
