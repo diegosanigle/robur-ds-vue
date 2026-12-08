@@ -2,6 +2,7 @@
 // Uso: node scripts/check-patterns.mjs
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { checkLifecycle } from './lib/lifecycle.mjs'
 import { root } from './lib/tokens.mjs'
 import { propsFromCode } from './lib/vue-meta.mjs'
 
@@ -12,6 +13,7 @@ const RAW = ['button', 'input', 'select', 'textarea', 'a', 'dialog']
 // Ni decide el aspecto de las superficies: fondos, bordes, radios y sombras son de los componentes.
 const SURFACE = /(?<![\w-])(bg|border|rounded|shadow|ring|outline)-[a-z]/
 const errors = []
+const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
 const names = existsSync(dir) ? readdirSync(dir).sort() : []
 const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort())
 
@@ -28,6 +30,7 @@ for (const name of names) {
 
   for (const key of REQUIRED) if (!(key in contract)) fail(`al contrato le falta "${key}"`)
   if (contract.name !== name) fail(`el contrato se llama "${contract.name}"`)
+  for (const message of checkLifecycle(contract, 'pattern', VERSION)) errors.push(message)
 
   const imported = [...code.matchAll(/from '\.\.\/\.\.\/components\/(\w+)'/g)].map((m) => m[1])
   if (!same(imported, contract.components ?? [])) fail(`importa [${imported}] y el contrato declara components [${contract.components}]`)

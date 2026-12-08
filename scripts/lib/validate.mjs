@@ -21,6 +21,9 @@ const NEUTRAL = {
 const BUILT_IN = ['Teleport', 'Transition', 'TransitionGroup', 'KeepAlive', 'Suspense', 'Component', 'RouterLink', 'RouterView']
 const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase())
 const pascal = (name) => camel(name).replace(/^\w/, (letter) => letter.toUpperCase())
+
+/** Qué usar en lugar de algo obsoleto y cuándo desaparece. */
+const obsolete = (d) => `${d.replacement ? ` Usa ${d.replacement} en su lugar.` : ''} Desaparece en la ${d.removeIn}.`
 const BLAME = /\b(objetivos?|metas?|fallaste|fallado|fracas\w+|no has (entrenado|cumplido|hecho)|deberías|te falta[n]?)\b|¡/i
 
 export function validate(code, data, { level = 'screen' } = {}) {
@@ -73,6 +76,7 @@ export function validate(code, data, { level = 'screen' } = {}) {
       if (/^[A-Z]/.test(m[1]) && !local.has(name) && !BUILT_IN.includes(name)) add('unknown-component', 'error', `<${name}> no existe en el sistema. Mira get_catalog; si falta, proponlo.`, at(m.index))
       continue
     }
+    if (piece.deprecated) add('deprecated-component', 'warning', `${name} está obsoleto.${obsolete(piece.deprecated)}`, at(m.index))
     const given = new Set()
     let spread = false
     for (const attr of m[2].matchAll(/\s([:@#]?[\w.:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g)) {
@@ -96,6 +100,8 @@ export function validate(code, data, { level = 'screen' } = {}) {
       } else if (prop.type === 'enum' && value !== undefined && !prop.values.includes(value)) {
         add('invalid-value', 'error', `${name}: ${bare}="${value}" no existe. Valores: ${prop.values.join(', ')}.`, at(m.index))
       }
+      if (prop?.deprecated) add('deprecated-prop', 'warning', `${name}: la prop "${bare}" está obsoleta.${obsolete(prop.deprecated)}`, at(m.index))
+      if (prop && value !== undefined && prop.deprecatedValues?.[value]) add('deprecated-value', 'warning', `${name}: ${bare}="${value}" está obsoleto.${obsolete(prop.deprecatedValues[value])}`, at(m.index))
     }
     for (const prop of piece.props.filter((p) => p.required && p.name !== 'children')) {
       if (given.has(prop.name) || spread) continue

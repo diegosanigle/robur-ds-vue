@@ -6,16 +6,28 @@ import { z } from 'zod'
 import { format, validate } from '../scripts/lib/validate.mjs'
 
 const data = JSON.parse(readFileSync(new URL('./data.json', import.meta.url), 'utf8'))
+/** La versión del paquete: el MCP dice de qué versión son los contratos que sirve. */
+export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 const text = (value) => ({ content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] })
 const pieces = { ...data.patterns, ...data.components }
 const names = Object.keys(pieces).join(', ')
 
+/** Una línea del catálogo; lo obsoleto lleva su sustituto. */
+export const catalogLine = (p) =>
+  `- ${p.name}: ${p.description}${p.deprecated ? (p.deprecated.replacement ? ` (obsoleto: usa ${p.deprecated.replacement})` : ' (obsoleto)') : ''}`
+
+/** El contrato de una pieza; si está obsoleta, el aviso va lo primero. */
+export const componentAnswer = (p) =>
+  p.deprecated
+    ? { aviso: `Obsoleto.${p.deprecated.replacement ? ` Usa ${p.deprecated.replacement} en su lugar.` : ''} Desaparece en la ${p.deprecated.removeIn}. ${p.deprecated.reason}`, ...p }
+    : p
+
 export function createServer() {
   const server = new McpServer(
-    { name: 'robur-ds', version: '1.0.0' },
+    { name: 'robur-ds', version: VERSION },
     {
       instructions:
-        'Design System de Robur. Para construir interfaz: 1) get_catalog para ver qué existe; 2) get_component de cada pieza que vayas a usar, y respeta su avoidWhen y sus rules; 3) get_tokens si necesitas una clase; 4) validate_code antes de dar el trabajo por terminado, y corrige hasta que no haya errores. Si algo no está en el catálogo, no existe: proponlo, no lo inventes.',
+        'Design System de Robur. Para construir interfaz: 1) get_catalog para ver qué existe; 2) get_component de cada pieza que vayas a usar, y respeta su avoidWhen y sus rules; 3) get_tokens si necesitas una clase; 4) validate_code antes de dar el trabajo por terminado, y corrige hasta que no haya errores. Si algo no está en el catálogo, no existe: proponlo, no lo inventes. No uses nada marcado como obsoleto: usa su sustituto.',
     },
   )
 
@@ -31,9 +43,9 @@ export function createServer() {
           '# Robur DS',
           'Si algo no está aquí, no existe: no lo inventes, proponlo.',
           '## Patrones (míralos primero)',
-          ...Object.values(data.patterns).map((p) => `- ${p.name}: ${p.description}`),
+          ...Object.values(data.patterns).map(catalogLine),
           '## Componentes',
-          ...Object.values(data.components).map((c) => `- ${c.name}: ${c.description}`),
+          ...Object.values(data.components).map(catalogLine),
           '## Reglas que valen siempre',
           ...data.rules.map((r) => `- ${r}`),
           '## Textos de la interfaz',
@@ -46,10 +58,10 @@ export function createServer() {
     'get_component',
     {
       title: 'Contrato de una pieza',
-      description: 'El contrato completo de un componente o de un patrón: cuándo usarlo, cuándo no y qué usar en su lugar, props con sus valores, reglas, accesibilidad y un ejemplo en Vue. En el contrato, una prop función como onChange es el evento change (@change) y children es el slot por defecto. Llámala para cada pieza antes de usarla.',
+      description: 'El contrato completo de un componente o de un patrón: cuándo usarlo, cuándo no y qué usar en su lugar, props con sus valores, reglas, accesibilidad y un ejemplo. Llámala para cada pieza antes de usarla.',
       inputSchema: { name: z.string().describe('Nombre exacto de la pieza, como aparece en el catálogo: Button, FormLayout…') },
     },
-    async ({ name }) => (pieces[name] ? text(pieces[name]) : text(`"${name}" no existe en Robur DS. Piezas disponibles: ${names}. Si ninguna sirve, propón una nueva en lugar de inventarla.`)),
+    async ({ name }) => (pieces[name] ? text(componentAnswer(pieces[name])) : text(`"${name}" no existe en Robur DS. Piezas disponibles: ${names}. Si ninguna sirve, propón una nueva en lugar de inventarla.`)),
   )
 
   server.registerTool(
@@ -92,8 +104,8 @@ export function createServer() {
     'validate_code',
     {
       title: 'Revisar una interfaz',
-      description: 'Revisa una plantilla o un componente de Vue contra el sistema: controles dibujados a mano, piezas, props o eventos que no existen, valores de variante inválidos, clases que no son del sistema, colores a mano, más de un botón primary y textos que suenan a reproche. Llámala antes de dar una interfaz por terminada.',
-      inputSchema: { code: z.string().describe('La plantilla o el componente .vue de la pantalla o de la sección.') },
+      description: 'Revisa un trozo de JSX contra el sistema: controles dibujados a mano, piezas o props que no existen, valores de variante inválidos, clases que no son del sistema, colores a mano, más de un botón primary y textos que suenan a reproche. Llámala antes de dar una interfaz por terminada.',
+      inputSchema: { code: z.string().describe('El código JSX o TSX de la pantalla o de la sección.') },
     },
     async ({ code }) => text(format(validate(code, data))),
   )
