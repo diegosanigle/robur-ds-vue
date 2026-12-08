@@ -58,7 +58,7 @@ export function createServer() {
     'get_component',
     {
       title: 'Contrato de una pieza',
-      description: 'El contrato completo de un componente o de un patrón: cuándo usarlo, cuándo no y qué usar en su lugar, props con sus valores, reglas, accesibilidad y un ejemplo. Llámala para cada pieza antes de usarla.',
+      description: 'El contrato completo de un componente o de un patrón: cuándo usarlo, cuándo no y qué usar en su lugar, props con sus valores, reglas, accesibilidad y un ejemplo en Vue. En el contrato, una prop función como onChange es el evento change (@change) y children es el slot por defecto. Llámala para cada pieza antes de usarla.',
       inputSchema: { name: z.string().describe('Nombre exacto de la pieza, como aparece en el catálogo: Button, FormLayout…') },
     },
     async ({ name }) => (pieces[name] ? text(componentAnswer(pieces[name])) : text(`"${name}" no existe en Robur DS. Piezas disponibles: ${names}. Si ninguna sirve, propón una nueva en lugar de inventarla.`)),
@@ -104,8 +104,8 @@ export function createServer() {
     'validate_code',
     {
       title: 'Revisar una interfaz',
-      description: 'Revisa un trozo de JSX contra el sistema: controles dibujados a mano, piezas o props que no existen, valores de variante inválidos, clases que no son del sistema, colores a mano, más de un botón primary y textos que suenan a reproche. Llámala antes de dar una interfaz por terminada.',
-      inputSchema: { code: z.string().describe('El código JSX o TSX de la pantalla o de la sección.') },
+      description: 'Revisa una plantilla o un componente de Vue contra el sistema: controles dibujados a mano, piezas, props o eventos que no existen, valores de variante inválidos, clases que no son del sistema, colores a mano, más de un botón primary y textos que suenan a reproche. Llámala antes de dar una interfaz por terminada.',
+      inputSchema: { code: z.string().describe('La plantilla o el componente .vue de la pantalla o de la sección.') },
     },
     async ({ code }) => text(format(validate(code, data))),
   )
