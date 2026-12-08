@@ -11,7 +11,7 @@ const state = instance.getEnum('state', { 'default': 'default', 'checked': 'chec
 
 export default {
   example: figma.code`<Checkbox${' label="' + label + '"' + (hint ? ' hint="' + hint + '"' : '') + (state === 'checked' ? ' checked' : '') + (state === 'disabled' ? ' disabled' : '')} />`,
-  imports: ['import { Checkbox } from "robur-ds"'],
+  imports: ['import { Checkbox } from "@robur-ds/vue"'],
   id: 'Checkbox',
   metadata: { nestable: true },
 }

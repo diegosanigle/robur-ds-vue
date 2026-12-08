@@ -30,7 +30,9 @@ const installed = join(work, 'node_modules', ...pkg.name.split('/'))
 expect('se instala con su nombre', existsSync(join(installed, 'package.json')))
 const bundlePath = join(installed, 'dist', 'index.js')
 const bundle = existsSync(bundlePath) ? readFileSync(bundlePath, 'utf8') : ''
-expect('React no va dentro del paquete', /from ["']react\/jsx-runtime["']/.test(bundle) && !bundle.includes('react.production'))
+// El framework es una dependencia del proyecto que instala el sistema: el paquete lo importa, no lo lleva dentro.
+for (const peer of Object.keys(pkg.peerDependencies ?? {}).filter((p) => !p.includes('-dom')))
+  expect(`${peer} no va dentro del paquete`, new RegExp(`from ["']${peer.replace('/', '\\/')}(/[^"']*)?["']`).test(bundle))
 
 const client = new Client({ name: 'check-package', version: '1.0.0' })
 try {

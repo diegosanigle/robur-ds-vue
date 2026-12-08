@@ -13,7 +13,7 @@ export default {
   example: figma.code`<Card${(variant !== 'surface' ? ' variant="' + variant + '"' : '') + (padding !== 'md' ? ' padding="' + padding + '"' : '')}>
   ${children}
 </Card>`,
-  imports: ['import { Card } from "robur-ds"'],
+  imports: ['import { Card } from "@robur-ds/vue"'],
   id: 'Card',
   metadata: { nestable: true },
 }

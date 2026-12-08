@@ -10,7 +10,7 @@ const size = instance.getEnum('size', { 'sm': 'sm', 'md': 'md', 'lg': 'lg' })
 
 export default {
   example: figma.code`<Icon${' name="' + name + '"' + (size !== 'md' ? ' size="' + size + '"' : '')} />`,
-  imports: ['import { Icon } from "robur-ds"'],
+  imports: ['import { Icon } from "@robur-ds/vue"'],
   id: 'Icon',
   metadata: { nestable: true },
 }

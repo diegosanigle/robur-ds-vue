@@ -12,7 +12,7 @@ export default {
   example: figma.code`<Sheet${' :open="open"' + ' @close="onClose"' + ' title="' + title + '"'}>
   ${children}
 </Sheet>`,
-  imports: ['import { Sheet } from "robur-ds"'],
+  imports: ['import { Sheet } from "@robur-ds/vue"'],
   id: 'Sheet',
   metadata: { nestable: true },
 }

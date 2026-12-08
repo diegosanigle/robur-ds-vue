@@ -14,7 +14,7 @@ const value = instance.getString('value')
 
 export default {
   example: figma.code`<Select${' label="' + label + '"' + ' :options="options"' + (placeholder ? ' placeholder="' + placeholder + '"' : '') + (hint ? ' hint="' + hint + '"' : '') + (error ? ' error="' + error + '"' : '') + (state === 'disabled' ? ' disabled' : '') + (value ? ' value="' + value + '"' : '')} />`,
-  imports: ['import { Select } from "robur-ds"'],
+  imports: ['import { Select } from "@robur-ds/vue"'],
   id: 'Select',
   metadata: { nestable: true },
 }

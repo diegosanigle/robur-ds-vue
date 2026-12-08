@@ -13,7 +13,7 @@ const series = instance.getEnum('series', { 'primary': 'primary', 'secondary': '
 
 export default {
   example: figma.code`<StatCard${' label="' + label + '"' + ' value="' + value + '"' + (unit ? ' unit="' + unit + '"' : '') + (variant !== 'surface' ? ' variant="' + variant + '"' : '') + (series !== 'primary' ? ' series="' + series + '"' : '')} />`,
-  imports: ['import { StatCard } from "robur-ds"'],
+  imports: ['import { StatCard } from "@robur-ds/vue"'],
   id: 'StatCard',
   metadata: { nestable: true },
 }

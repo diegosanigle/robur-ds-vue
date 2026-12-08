@@ -14,7 +14,7 @@ const placeholder = instance.getString('placeholder')
 
 export default {
   example: figma.code`<Input${' label="' + label + '"' + (hint ? ' hint="' + hint + '"' : '') + (error ? ' error="' + error + '"' : '') + (numeric ? ' numeric' : '') + (state === 'disabled' ? ' disabled' : '') + (placeholder ? ' placeholder="' + placeholder + '"' : '')} />`,
-  imports: ['import { Input } from "robur-ds"'],
+  imports: ['import { Input } from "@robur-ds/vue"'],
   id: 'Input',
   metadata: { nestable: true },
 }

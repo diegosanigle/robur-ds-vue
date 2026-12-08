@@ -1,5 +1,5 @@
 {
- "name": "robur-ds",
+ "name": "@robur-ds/vue",
  "generated": "scripts/build-mcp-data.mjs",
  "components": {
   "BarChart": {
@@ -103,7 +103,7 @@
      }
     }
    },
-   "example": "import { BarChart } from 'robur-ds'\n\n<BarChart title=\"…\" :data=\"…\" />",
+   "example": "import { BarChart } from '@robur-ds/vue'\n\n<BarChart title=\"…\" :data=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/BarChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-barchart--default"
   },
@@ -201,7 +201,7 @@
      }
     }
    },
-   "example": "import { BottomNav } from 'robur-ds'\n\n<BottomNav :items=\"…\" value=\"…\" />",
+   "example": "import { BottomNav } from '@robur-ds/vue'\n\n<BottomNav :items=\"…\" value=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/BottomNav",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-bottomnav--default"
   },
@@ -325,7 +325,7 @@
      }
     ]
    },
-   "example": "import { Button } from 'robur-ds'\n\n<Button>…</Button>",
+   "example": "import { Button } from '@robur-ds/vue'\n\n<Button>…</Button>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Button",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-button--primary"
   },
@@ -411,7 +411,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { Card } from 'robur-ds'\n\n<Card>…</Card>",
+   "example": "import { Card } from '@robur-ds/vue'\n\n<Card>…</Card>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Card",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-card--surface"
   },
@@ -503,7 +503,7 @@
      }
     ]
    },
-   "example": "import { Checkbox } from 'robur-ds'\n\n<Checkbox label=\"…\" />",
+   "example": "import { Checkbox } from '@robur-ds/vue'\n\n<Checkbox label=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Checkbox",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-checkbox--default"
   },
@@ -608,7 +608,7 @@
      }
     ]
    },
-   "example": "import { Chip } from 'robur-ds'\n\n<Chip>…</Chip>",
+   "example": "import { Chip } from '@robur-ds/vue'\n\n<Chip>…</Chip>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Chip",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-chip--default"
   },
@@ -712,7 +712,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { ExerciseRow } from 'robur-ds'\n\n<ExerciseRow name=\"…\" :completed=\"…\" @completed-change=\"…\">…</ExerciseRow>",
+   "example": "import { ExerciseRow } from '@robur-ds/vue'\n\n<ExerciseRow name=\"…\" :completed=\"…\" @completed-change=\"…\">…</ExerciseRow>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/ExerciseRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-exerciserow--default"
   },
@@ -829,7 +829,7 @@
      }
     }
    },
-   "example": "import { HeatmapCell } from 'robur-ds'\n\n<HeatmapCell :week=\"…\" :sessions=\"…\" />",
+   "example": "import { HeatmapCell } from '@robur-ds/vue'\n\n<HeatmapCell :week=\"…\" :sessions=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/HeatmapCell",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-heatmapcell--default"
   },
@@ -921,7 +921,7 @@
      }
     }
    },
-   "example": "import { HeatmapYear } from 'robur-ds'\n\n<HeatmapYear :year=\"…\" :weeks=\"…\" />",
+   "example": "import { HeatmapYear } from '@robur-ds/vue'\n\n<HeatmapYear :year=\"…\" :weeks=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/HeatmapYear",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-heatmapyear--default"
   },
@@ -1010,7 +1010,7 @@
      }
     }
    },
-   "example": "import { Icon } from 'robur-ds'\n\n<Icon :name=\"…\" />",
+   "example": "import { Icon } from '@robur-ds/vue'\n\n<Icon :name=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Icon",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-icon--default"
   },
@@ -1127,7 +1127,7 @@
      }
     ]
    },
-   "example": "import { Input } from 'robur-ds'\n\n<Input label=\"…\" />",
+   "example": "import { Input } from '@robur-ds/vue'\n\n<Input label=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Input",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-input--default"
   },
@@ -1230,7 +1230,7 @@
      }
     }
    },
-   "example": "import { LineChart } from 'robur-ds'\n\n<LineChart title=\"…\" :data=\"…\" />",
+   "example": "import { LineChart } from '@robur-ds/vue'\n\n<LineChart title=\"…\" :data=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/LineChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-linechart--default"
   },
@@ -1336,7 +1336,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { ListRow } from 'robur-ds'\n\n<ListRow title=\"…\">…</ListRow>",
+   "example": "import { ListRow } from '@robur-ds/vue'\n\n<ListRow title=\"…\">…</ListRow>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/ListRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-listrow--default"
   },
@@ -1468,7 +1468,7 @@
      }
     ]
    },
-   "example": "import { Select } from 'robur-ds'\n\n<Select label=\"…\" :options=\"…\" />",
+   "example": "import { Select } from '@robur-ds/vue'\n\n<Select label=\"…\" :options=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Select",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-select--default"
   },
@@ -1570,7 +1570,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { Sheet } from 'robur-ds'\n\n<Sheet :open=\"…\" @close=\"…\" title=\"…\">…</Sheet>",
+   "example": "import { Sheet } from '@robur-ds/vue'\n\n<Sheet :open=\"…\" @close=\"…\" title=\"…\">…</Sheet>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Sheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-sheet--open"
   },
@@ -1672,7 +1672,7 @@
     ]
    },
    "figma": {},
-   "example": "import { StatCard } from 'robur-ds'\n\n<StatCard label=\"…\" value=\"…\" />",
+   "example": "import { StatCard } from '@robur-ds/vue'\n\n<StatCard label=\"…\" value=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/StatCard",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-statcard--surface"
   },
@@ -1786,7 +1786,7 @@
      }
     }
    },
-   "example": "import { Tabs } from 'robur-ds'\n\n<Tabs label=\"…\" :tabs=\"…\" value=\"…\" @change=\"…\">…</Tabs>",
+   "example": "import { Tabs } from '@robur-ds/vue'\n\n<Tabs label=\"…\" :tabs=\"…\" value=\"…\" @change=\"…\">…</Tabs>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/Tabs",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-tabs--default"
   },
@@ -1856,7 +1856,7 @@
      }
     }
    },
-   "example": "import { WeekStrip } from 'robur-ds'\n\n<WeekStrip :days=\"…\" />",
+   "example": "import { WeekStrip } from '@robur-ds/vue'\n\n<WeekStrip :days=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/componentes/WeekStrip",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/componentes-weekstrip--default"
   }
@@ -1941,7 +1941,7 @@
     "Es una Sheet: diálogo modal con nombre, que se cierra con Escape y devuelve el foco.",
     "Cerrar la hoja de cualquier forma equivale a cancelar."
    ],
-   "example": "import { ConfirmSheet } from 'robur-ds'\n\n<ConfirmSheet :open=\"…\" title=\"…\" description=\"…\" confirm-label=\"…\" @confirm=\"…\" @cancel=\"…\" />",
+   "example": "import { ConfirmSheet } from '@robur-ds/vue'\n\n<ConfirmSheet :open=\"…\" title=\"…\" description=\"…\" confirm-label=\"…\" @confirm=\"…\" @cancel=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/patrones/ConfirmSheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/patrones-confirmsheet--default"
   },
@@ -1999,7 +1999,7 @@
     "El título es un encabezado: se puede llegar a él navegando por encabezados.",
     "La acción es un Button con texto visible."
    ],
-   "example": "import { EmptyState } from 'robur-ds'\n\n<EmptyState title=\"…\" description=\"…\" />",
+   "example": "import { EmptyState } from '@robur-ds/vue'\n\n<EmptyState title=\"…\" description=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/patrones/EmptyState",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/patrones-emptystate--default"
   },
@@ -2080,7 +2080,7 @@
     "El título es un encabezado.",
     "El orden del foco es el orden visual: campos, acción principal, cancelar."
    ],
-   "example": "import { FormLayout } from 'robur-ds'\n\n<FormLayout title=\"…\" submit-label=\"…\" @submit=\"…\">…</FormLayout>",
+   "example": "import { FormLayout } from '@robur-ds/vue'\n\n<FormLayout title=\"…\" submit-label=\"…\" @submit=\"…\">…</FormLayout>",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/patrones/FormLayout",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/patrones-formlayout--default"
   },
@@ -2135,7 +2135,7 @@
     "La carga es un role=\"status\": se anuncia sin mover el foco.",
     "El error es un role=\"alert\": se anuncia en cuanto aparece."
    ],
-   "example": "import { ScreenState } from 'robur-ds'\n\n<ScreenState :state=\"…\" />",
+   "example": "import { ScreenState } from '@robur-ds/vue'\n\n<ScreenState :state=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/patrones/ScreenState",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/patrones-screenstate--loading"
   },
@@ -2218,7 +2218,7 @@
     "Los ejercicios son una lista: un lector de pantalla dice cuántos hay.",
     "Todo el flujo se puede hacer con el teclado."
    ],
-   "example": "import { SessionLog } from 'robur-ds'\n\n<SessionLog :day-types=\"…\" day-type=\"…\" @day-type-change=\"…\" :exercises=\"…\" @exercise-change=\"…\" @save=\"…\" />",
+   "example": "import { SessionLog } from '@robur-ds/vue'\n\n<SessionLog :day-types=\"…\" day-type=\"…\" @day-type-change=\"…\" :exercises=\"…\" @exercise-change=\"…\" @save=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-vue/docs/patrones/SessionLog",
    "storybook": "https://diegosanigle.github.io/robur-ds-vue/?path=/story/patrones-sessionlog--default"
   }
@@ -3048,8 +3048,9 @@
   "**Si falta algo, para y propónlo.** Un token, una variante o un componente nuevo se propone con su motivo; no se improvisa.",
   "**Ningún valor a mano.** Ni hex, ni primitivos, ni valores entre corchetes de Tailwind. Solo las clases del catálogo.",
   "**El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés. Lo que diseño cambia en una spec de Figma es una propuesta: entra con `/revisar-specs` y la aprobación de una persona.",
-  "**Lo generado no se edita:** `src/styles/tokens.css`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json`, `metrics/` y `site/`.",
+  "**Lo generado no se edita:** `src/styles/tokens.css`, `src/data/lifecycle.json`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json`, `metrics/` y `site/`.",
   "**Terminado es en verde.** Un cambio no está hecho hasta que pasan `npm test` y `npm run build`.",
+  "**Versiones.** Cada PR que cambia lo que usan los productos lleva su nota en `.changeset/` (`/nota-de-cambio`). Antes de quitar algo, se marca obsoleto (`deprecated` en el contrato) en una versión anterior.",
   "Texto de la interfaz en español. Código y nombres de props en inglés."
  ],
  "writing": [

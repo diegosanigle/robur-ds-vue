@@ -11,7 +11,7 @@ const series = instance.getEnum('series', { 'primary': 'primary', 'secondary': '
 
 export default {
   example: figma.code`<LineChart${' title="' + title + '"' + ' :data="data"' + (variant !== 'surface' ? ' variant="' + variant + '"' : '') + (series !== 'primary' ? ' series="' + series + '"' : '')} />`,
-  imports: ['import { LineChart } from "robur-ds"'],
+  imports: ['import { LineChart } from "@robur-ds/vue"'],
   id: 'LineChart',
   metadata: { nestable: true },
 }

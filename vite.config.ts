@@ -11,6 +11,8 @@ const dirname = import.meta.dirname
 // Cada story de Storybook se ejecuta como un test en un navegador real.
 export default defineConfig({
   plugins: [vue(), tailwindcss()],
+  // La app de demostración va aparte: dist/ es el paquete.
+  build: { outDir: 'dist-app' },
   test: {
     projects: [
       {

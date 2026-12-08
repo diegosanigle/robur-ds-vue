@@ -15,7 +15,7 @@ export default {
   example: figma.code`<ListRow${' title="' + title + '"' + (detail ? ' detail="' + detail + '"' : '') + (value ? ' value="' + value + '"' : '') + (onSelect ? ' @select="onSelect"' : '')}>
   ${children}
 </ListRow>`,
-  imports: ['import { ListRow } from "robur-ds"'],
+  imports: ['import { ListRow } from "@robur-ds/vue"'],
   id: 'ListRow',
   metadata: { nestable: true },
 }

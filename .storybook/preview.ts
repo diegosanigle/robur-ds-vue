@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/vue3-vite'
 import '../src/styles/index.css'
+import LifecycleBanner from './LifecycleBanner.vue'
 
 const preview: Preview = {
   parameters: {
@@ -31,7 +32,11 @@ const preview: Preview = {
   decorators: [
     (story, context) => {
       document.documentElement.dataset.theme = context.globals.theme
-      return { components: { story }, template: '<story />' }
+      return {
+        components: { story, LifecycleBanner },
+        setup: () => ({ storyId: context.id }),
+        template: '<LifecycleBanner :story-id="storyId" /><story />',
+      }
     },
   ],
 }

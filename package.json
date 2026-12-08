@@ -1,8 +1,37 @@
 {
-  "name": "robur-ds",
-  "private": true,
+  "name": "@robur-ds/vue",
   "version": "1.0.0",
+  "description": "Design System de Robur para Vue: componentes, patrones, tokens y su MCP.",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegosanigle/robur-ds-vue.git"
+  },
+  "homepage": "https://diegosanigle.github.io/robur-ds-vue/",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "mcp/server.mjs",
+    "mcp/tools.mjs",
+    "mcp/data.json",
+    "scripts/lib/validate.mjs",
+    "scripts/lib/numbers.mjs",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
   "scripts": {
     "dev": "vite",
     "tokens": "node scripts/build-tokens.mjs && node scripts/build-lifecycle.mjs",
@@ -26,11 +55,12 @@
     "metrics": "node scripts/metrics.mjs",
     "test:scripts": "node --test 'scripts/lib/*.test.mjs' 'mcp/*.test.mjs'",
     "changeset": "changeset",
-    "version-packages": "changeset version && node scripts/stamp-since.mjs && npm run check"
+    "version-packages": "changeset version && node scripts/stamp-since.mjs && npm run check",
+    "build:lib": "vite build -c vite.lib.config.ts && vue-tsc -p tsconfig.lib.json && cp src/styles/tokens.css dist/tokens.css",
+    "release": "npm run build:lib && node scripts/check-package.mjs && changeset publish"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "vue": "^3.5.45",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -54,6 +84,7 @@
     "vite": "^8.3.6",
     "vitepress": "^1.6.4",
     "vitest": "latest",
+    "vue": "^3.5.45",
     "vue-component-meta": "^3.3.14",
     "vue-tsc": "^3.3.14"
   },
