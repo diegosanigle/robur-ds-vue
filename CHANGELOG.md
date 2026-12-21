@@ -1,5 +1,11 @@
 # @robur-ds/vue
 
+## 1.0.1
+
+### Patch Changes
+
+- [`466b5a3`](https://github.com/diegosanigle/robur-ds-vue/commit/466b5a3d9b6ab7b1f37d20e371f09163cec722ef) Thanks [@diegosanigle](https://github.com/diegosanigle)! - El validador (y `validate_code` del MCP) propone el token más cercano a un color o una medida escritos a mano, con su clase. Si no hay ninguno parecido, pide proponer uno nuevo; nunca lo da por bueno. `get_tokens` no cambia; `mcp/data.json` añade el valor de cada token por tema y los pasos de la escala.
+
 ## 1.0.0
 
 Primera versión publicada: 18 componentes, 5 patrones, los tokens en `tokens.css` y el MCP
