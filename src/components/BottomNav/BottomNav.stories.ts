@@ -1,6 +1,6 @@
 import { h } from 'vue'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { expect, within } from 'storybook/test'
+import { expect, userEvent, within } from 'storybook/test'
 import BottomNav from './BottomNav.vue'
 
 // Un icono es un componente: aquí, una función que pinta un SVG de un solo trazo.
@@ -33,10 +33,22 @@ export const TresSecciones: Story = { args: { items: ITEMS.slice(0, 3) } }
 
 /** Comprueba que solo la sección actual se anuncia como página actual. */
 export const SeccionActual: Story = {
+  parameters: { states: ['current'] },
   args: { value: 'progreso' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('link', { name: 'Progreso' })).toHaveAttribute('aria-current', 'page')
     await expect(canvas.getByRole('link', { name: 'Inicio' })).not.toHaveAttribute('aria-current')
+  },
+}
+
+/** Sin ratón: Tab recorre las secciones en orden. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.tab()
+    await expect(canvas.getByRole('link', { name: 'Inicio' })).toHaveFocus()
+    await userEvent.tab()
+    await expect(canvas.getByRole('link', { name: 'Sesión' })).toHaveFocus()
   },
 }
