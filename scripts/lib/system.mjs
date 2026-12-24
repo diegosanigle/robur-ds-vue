@@ -2,11 +2,9 @@
 // el catálogo, la documentación y, más adelante, el MCP.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parseStories } from './stories.mjs'
+import { parseStories, storyId } from './stories.mjs'
 import { root } from './tokens.mjs'
 import { propsFromCode } from './vue-meta.mjs'
-
-const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
 function read(kind, folder, suffix) {
   const dir = join(root, 'src', folder)
@@ -25,7 +23,7 @@ function read(kind, folder, suffix) {
         propDocs: Object.fromEntries(propsFromCode(folder, name).map(({ prop, description }) => [prop.name, description ?? ''])),
         stories: parseStories(stories).stories.map((s) => ({
           name: s.name,
-          id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${kebab(s.name)}`,
+          id: storyId(title, s.name),
           // La que enseña la documentación en vivo: tags: ['example'].
           example: /\btags\s*:\s*\[[^\]]*['"]example['"]/.test(s.body),
         })),
