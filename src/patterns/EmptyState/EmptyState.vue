@@ -19,9 +19,9 @@ const emit = defineEmits<{
 
 <template>
   <div class="flex flex-col items-center gap-2 px-5 py-8 text-center">
-    <h2 class="text-h3 text-primary">{{ title }}</h2>
-    <p class="text-body text-secondary">{{ description }}</p>
-    <div v-if="actionLabel" class="mt-4">
+    <h2 class="wrap-anywhere text-h3 text-primary">{{ title }}</h2>
+    <p class="wrap-anywhere text-body text-secondary">{{ description }}</p>
+    <div v-if="actionLabel" class="mt-4 max-w-full">
       <Button @click="emit('action')">{{ actionLabel }}</Button>
     </div>
   </div>

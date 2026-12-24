@@ -27,7 +27,7 @@ defineSlots<{
 
 <template>
   <form novalidate class="flex flex-col gap-6" @submit.prevent="emit('submit')">
-    <h2 class="text-h2 text-primary">{{ title }}</h2>
+    <h2 class="wrap-anywhere text-h2 text-primary">{{ title }}</h2>
     <div class="flex flex-col gap-4"><slot /></div>
     <div class="flex flex-col gap-2">
       <Button type="submit" full-width :loading="submitting">{{ submitLabel }}</Button>

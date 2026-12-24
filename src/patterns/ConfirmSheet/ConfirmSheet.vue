@@ -31,7 +31,7 @@ function handleClose() {
 
 <template>
   <Sheet :open="open" :title="title" @close="handleClose">
-    <p class="text-body text-secondary">{{ description }}</p>
+    <p class="wrap-anywhere text-body text-secondary">{{ description }}</p>
     <div class="mt-6 flex flex-col gap-3">
       <Button variant="danger" full-width :loading="loading" @click="emit('confirm')">{{ confirmLabel }}</Button>
       <Button variant="secondary" full-width :disabled="loading" @click="emit('cancel')">Cancelar</Button>

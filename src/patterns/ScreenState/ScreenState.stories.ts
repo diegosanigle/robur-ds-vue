@@ -1,5 +1,7 @@
+import { ref } from 'vue'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
+import { Button } from '../../components/Button'
 import ScreenState from './ScreenState.vue'
 import type { ScreenStateProps } from './ScreenState.vue'
 
@@ -30,5 +32,46 @@ export const Interaccion: Story = {
     await expect(canvas.getByRole('alert')).toHaveTextContent('No hay conexión')
     await userEvent.click(canvas.getByRole('button', { name: 'Reintentar' }))
     await expect(args.onRetry).toHaveBeenCalledOnce()
+  },
+}
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** En un móvil estrecho, con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { state: 'error', message: LONG, onRetry: fn() },
+  decorators: [() => ({ template: '<div data-testid="caja" class="w-80"><story /></div>' })],
+  play: async ({ canvasElement }) => {
+    const box = within(canvasElement).getByTestId('caja')
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}
+
+/** Al reintentar, el botón desaparece: el foco sigue en la pantalla mientras carga y cuando llegan los datos. */
+export const Reintento: Story = {
+  render: (args) => ({
+    components: { Button, ScreenState },
+    setup() {
+      const step = ref<'error' | 'loading' | 'ready'>('error')
+      const retry = () => {
+        step.value = 'loading'
+        setTimeout(() => (step.value = 'ready'), 300)
+      }
+      return { args, step, retry }
+    },
+    template: `<section aria-label="Semana">
+      <Button v-if="step === 'ready'">Ver semana</Button>
+      <ScreenState v-else v-bind="args" :state="step" @retry="retry" />
+    </section>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const screen = canvas.getByRole('region', { name: 'Semana' })
+    await userEvent.click(canvas.getByRole('button', { name: 'Reintentar' }))
+    await waitFor(() => expect(canvas.getByRole('status')).toBeVisible())
+    await waitFor(() => expect(screen.contains(document.activeElement)).toBe(true), { timeout: 200 })
+    const next = await canvas.findByRole('button', { name: 'Ver semana' })
+    await waitFor(() => expect(screen.contains(document.activeElement)).toBe(true))
+    await userEvent.tab()
+    await expect(next).toHaveFocus()
   },
 }

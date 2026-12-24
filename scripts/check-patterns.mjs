@@ -2,16 +2,13 @@
 // Uso: node scripts/check-patterns.mjs
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { root } from './lib/tokens.mjs'
 import { propsFromCode } from './lib/vue-meta.mjs'
 
 const dir = join(root, 'src', 'patterns')
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'components', 'rules', 'accessibility']
-// Un patrón no dibuja controles: los pone el sistema.
-const RAW = ['button', 'input', 'select', 'textarea', 'a', 'dialog']
-// Ni decide el aspecto de las superficies: fondos, bordes, radios y sombras son de los componentes.
-const SURFACE = /(?<![\w-])(bg|border|rounded|shadow|ring|outline)-[a-z]/
 const errors = []
 const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
 const names = existsSync(dir) ? readdirSync(dir).sort() : []
@@ -36,9 +33,7 @@ for (const name of names) {
   if (!same(imported, contract.components ?? [])) fail(`importa [${imported}] y el contrato declara components [${contract.components}]`)
   if (!imported.length) fail('no usa ningún componente del sistema')
 
-  for (const tag of RAW) if (new RegExp(`<${tag}[\\s>]`).test(code)) fail(`dibuja un <${tag}> propio: usa el componente del sistema`)
-  const surface = SURFACE.exec(code)
-  if (surface) fail(`usa la clase "${surface[0]}…": fondos, bordes, radios y sombras los ponen los componentes`)
+  for (const problem of layerProblems(code)) fail(problem)
 
   // Props, eventos (onX) y slot por defecto (children), con los nombres neutros del contrato.
   const fromCode = propsFromCode('patterns', name)

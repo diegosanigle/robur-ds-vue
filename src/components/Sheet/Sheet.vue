@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, useId, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, useId, useTemplateRef, watch } from 'vue'
+import { rememberFocus } from '../../utils/focus'
 
 export interface SheetProps {
   /** La hoja está abierta. */
@@ -20,16 +21,26 @@ defineSlots<{
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const titleId = useId()
+let restoreFocus: (() => void) | undefined
 
 // <dialog> con showModal() ya atrapa el foco, cierra con Escape y devuelve el foco al cerrar.
 function sync() {
   const element = dialog.value
   if (!element) return
-  if (open && !element.open) element.showModal()
-  if (!open && element.open) element.close()
+  if (open && !element.open) {
+    restoreFocus = rememberFocus()
+    element.showModal()
+  }
+  if (!open && element.open) {
+    element.close()
+    restoreFocus?.()
+    restoreFocus = undefined
+  }
 }
 onMounted(sync)
 watch(() => open, sync, { flush: 'post' })
+// Lo que no hace el navegador: si quien la abrió ya no existe, o la hoja se quita abierta, el foco se perdería.
+onBeforeUnmount(() => restoreFocus?.())
 
 // La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa.
 function handleCancel(event: Event) {
@@ -58,7 +69,7 @@ function handleClose() {
     <div class="p-5 pb-8">
       <div aria-hidden="true" class="mx-auto mb-2 w-9 rounded-pill border-t-4 border-default" />
       <div class="mb-3 flex items-center justify-between gap-3">
-        <h2 :id="titleId" class="text-h3">{{ title }}</h2>
+        <h2 :id="titleId" class="min-w-0 wrap-break-word text-h3">{{ title }}</h2>
         <button
           type="button"
           aria-label="Cerrar"

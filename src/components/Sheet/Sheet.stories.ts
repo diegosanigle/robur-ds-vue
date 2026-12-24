@@ -68,6 +68,7 @@ export const Escape: Story = {
 
 /** Sin ratón: Enter la abre, el foco va a Cerrar, Enter la cierra y el foco vuelve al botón. */
 export const Teclado: Story = {
+  tags: ['example'],
   args: Interaccion.args,
   render: Interaccion.render,
   play: async ({ canvasElement }) => {
@@ -82,5 +83,26 @@ export const Teclado: Story = {
     await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(sheet).not.toBeVisible())
     await expect(trigger).toHaveFocus()
+  },
+}
+
+/** La hoja vive dentro de la fila que se quita: desaparece abierta, y el foco se queda en la lista. */
+export const QuitarAbierta: Story = {
+  args: { open: false },
+  render: (args) => ({
+    components: { Button, Sheet },
+    setup: () => ({ args, open: ref(false), row: ref(true) }),
+    template: `<ul>
+      <li v-if="row">
+        <Button @click="open = true">Ver semana</Button>
+        <Sheet v-bind="args" :open="open" @close="open = false"><Button @click="row = false">Quitar semana</Button></Sheet>
+      </li>
+    </ul>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Ver semana' }))
+    await userEvent.click(await canvas.findByRole('button', { name: 'Quitar semana' }))
+    await waitFor(() => expect(canvas.getByRole('list')).toHaveFocus())
   },
 }

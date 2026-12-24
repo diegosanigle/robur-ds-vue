@@ -28,12 +28,12 @@ defineSlots<{
     type="button"
     :aria-pressed="selected"
     :class="[
-      'inline-flex min-h-11 items-center justify-center rounded-pill border px-4',
+      'inline-flex min-h-11 max-w-full items-center justify-center rounded-pill border px-4 py-2',
       'text-control transition active:scale-95',
       'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
       selected ? 'border-transparent bg-selected text-on-selected' : VARIANTS[variant],
     ]"
   >
-    <slot />
+    <span class="min-w-0 wrap-break-word"><slot /></span>
   </button>
 </template>

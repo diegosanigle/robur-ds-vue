@@ -1,5 +1,7 @@
+import { ref } from 'vue'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
+import { Button } from '../../components/Button'
 import ConfirmSheet from './ConfirmSheet.vue'
 import type { ConfirmSheetProps } from './ConfirmSheet.vue'
 
@@ -49,5 +51,72 @@ export const Interaccion: Story = {
     await expect(args.onConfirm).toHaveBeenCalledOnce()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
     await expect(args.onCancel).toHaveBeenCalledOnce()
+  },
+}
+
+/** Se abre desde un botón y, al cancelar, el foco vuelve a él. Es el ejemplo de la documentación. */
+export const ConBoton: Story = {
+  tags: ['example'],
+  args: { open: false },
+  render: (args) => ({
+    components: { Button, ConfirmSheet },
+    setup: () => ({ args, open: ref(false) }),
+    template: `<div class="p-5">
+      <Button variant="danger" @click="open = true">Borrar sesión</Button>
+      <ConfirmSheet v-bind="args" :open="open" @confirm="open = false" @cancel="open = false" />
+    </div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole('button', { name: 'Borrar sesión' })
+    await userEvent.click(trigger)
+    const dialog = canvas.getByRole('dialog', { name: '¿Borrar esta sesión?' })
+    await waitFor(() => expect(dialog).toBeVisible())
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
+    await waitFor(() => expect(dialog).not.toBeVisible())
+    await expect(trigger).toHaveFocus()
+  },
+}
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** Con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { title: LONG, description: LONG, confirmLabel: LONG },
+  play: async ({ canvasElement }) => {
+    const dialog = within(canvasElement).getByRole('dialog')
+    await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth)
+    // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
+    await expect(within(dialog).getByRole('button', { name: 'Cancelar' }).clientHeight).toBeLessThan(60)
+  },
+}
+
+/** Al borrar una fila, el botón que abrió la hoja desaparece con ella: el foco se queda en la lista. */
+export const BorrarFila: Story = {
+  args: { open: false },
+  render: (args) => ({
+    components: { Button, ConfirmSheet },
+    setup() {
+      const rows = ref(['Empuje', 'Tirón'])
+      const target = ref<string>()
+      const remove = () => {
+        rows.value = rows.value.filter((row) => row !== target.value)
+        target.value = undefined
+      }
+      return { args, rows, target, remove }
+    },
+    template: `<ul class="flex flex-col gap-2 p-5">
+        <li v-for="row in rows" :key="row"><Button variant="text" @click="target = row">Quitar {{ row }}</Button></li>
+      </ul>
+      <ConfirmSheet v-bind="args" :open="target !== undefined" @confirm="remove" @cancel="target = undefined" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Quitar Tirón' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Borrar sesión' }))
+    await waitFor(() => expect(canvas.queryByRole('button', { name: 'Quitar Tirón' })).toBeNull())
+    await waitFor(() => expect(canvas.getByRole('list')).toHaveFocus())
+    // Y desde ahí se sigue con el teclado.
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Quitar Empuje' })).toHaveFocus()
   },
 }

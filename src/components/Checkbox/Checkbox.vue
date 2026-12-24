@@ -55,7 +55,7 @@ const inputAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filte
         <path d="M3 8.5l3.5 3.5L13 5" />
       </svg>
     </span>
-    <span class="flex flex-col">
+    <span class="flex min-w-0 flex-col wrap-break-word">
       <span :id="labelId" class="text-title text-primary">{{ label }}</span>
       <span v-if="hint" :id="hintId" class="text-sm text-secondary">{{ hint }}</span>
     </span>
