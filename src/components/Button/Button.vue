@@ -29,19 +29,26 @@ defineSlots<{
 }>()
 
 const attrs = useAttrs()
-const disabled = computed(() => loading || (attrs.disabled !== undefined && attrs.disabled !== false))
+// Al cargar no se usa `disabled`: le quitaría el foco a quien navega con teclado.
+const busy = computed(() => (loading ? { 'aria-busy': true, 'aria-disabled': true } : {}))
+
+function blockWhileLoading(event: MouseEvent) {
+  if (!loading) return
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}
 </script>
 
 <template>
   <button
     type="button"
-    v-bind="attrs"
-    :disabled="disabled"
-    :aria-busy="loading || undefined"
+    v-bind="{ ...attrs, ...busy }"
+    @click.capture="blockWhileLoading"
     :class="[
-      'inline-flex min-h-11 items-center justify-center gap-2 rounded-pill',
+      'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-pill wrap-anywhere',
       'text-title transition active:scale-98',
       'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
+      'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100',
       fullWidth ? 'w-full' : '',
       VARIANTS[variant],
     ]"

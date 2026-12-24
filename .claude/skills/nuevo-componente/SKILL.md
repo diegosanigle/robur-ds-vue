@@ -30,7 +30,8 @@ Trabaja en dos fases y **para entre una y otra**.
 1. `<Nombre>.vue`, con `<script setup lang="ts">`: props, eventos y slot con un comentario de
    una línea cada uno; solo clases de tokens.
 2. `<Nombre>.stories.ts`: título `Componentes/<Nombre>`, `tags: ['autodocs']`, una story por
-   variante y por estado, y una story `Interaccion` si el componente es interactivo. Si tiene foco, una story `Teclado` que lo use solo con `userEvent.tab()` y `userEvent.keyboard()`; `check-stories` lo comprueba.
+   variante y por estado, y una story `Interaccion` si el componente es interactivo. Si tiene foco, una story `Teclado` que lo use solo con `userEvent.tab()` y `userEvent.keyboard()`; `check-stories` lo comprueba. Si es interactivo, también una story `CasosLimite`:
+   texto muy largo a 320 px, valores vacíos, doble clic y dónde queda el foco al cambiar de estado.
 3. `index.ts` y la exportación en `src/index.ts`.
 4. Añade el componente a `src/foundations/Sampler.vue`, para que se pruebe en los dos temas.
 5. Ejecuta `npm test` y `npm run build`. Si algo falla, explica la causa antes de arreglarlo.
@@ -39,4 +40,6 @@ Trabaja en dos fases y **para entre una y otra**.
 ## Al terminar
 
 - Resume: ficheros creados, tokens añadidos y resultado de los tests.
+- Propón revisarlo en una sesión nueva, que intente romperlo sin arreglar nada: quien lo escribe
+  repite sus puntos ciegos.
 - Recuerda que falta llevarlo a Figma con `/sincronizar-figma`, que escribe también su spec. No lo hagas sin que te lo pidan.

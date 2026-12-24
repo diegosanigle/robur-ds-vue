@@ -25,11 +25,15 @@ const attrs = useAttrs()
 const autoId = useId()
 const inputId = computed(() => (attrs.id as string | undefined) ?? autoId)
 const messageId = computed(() => `${inputId.value}-message`)
-const message = computed(() => error ?? hint)
+const message = computed(() => error || hint)
+/** La descripción puesta desde fuera se suma al mensaje, no lo sustituye. */
+const describedBy = computed(
+  () => [attrs['aria-describedby'], message.value && messageId.value].filter(Boolean).join(' ') || undefined,
+)
 </script>
 
 <template>
-  <div class="flex flex-col gap-1.5">
+  <div class="flex flex-col gap-1.5 wrap-anywhere">
     <label :for="inputId" class="text-control text-primary">{{ label }}</label>
     <input
       v-bind="attrs"
@@ -37,7 +41,7 @@ const message = computed(() => error ?? hint)
       v-model="value"
       :inputmode="numeric ? 'decimal' : undefined"
       :aria-invalid="error ? true : undefined"
-      :aria-describedby="message ? messageId : undefined"
+      :aria-describedby="describedBy"
       :class="[
         'min-h-11 w-full rounded-md border bg-surface p-3.5 text-primary shadow-sm',
         'placeholder:text-tertiary',
