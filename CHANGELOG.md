@@ -1,5 +1,17 @@
 # @robur-ds/vue
 
+## 1.0.4
+
+### Patch Changes
+
+- [`80a1264`](https://github.com/diegosanigle/robur-ds-vue/commit/80a126469b74e37533dc1691b8b20e9dfec9a797) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Una palabra muy larga, sin espacios, parte en líneas en `EmptyState`, `ScreenState`, `FormLayout`,
+  `ConfirmSheet`, `SessionLog`, `Sheet`, `Chip` y `Checkbox`. Antes se salía de la pantalla en un móvil.
+  No tienes que cambiar nada.
+
+  El foco ya no se pierde cuando desaparece el botón que lo tenía. En `Sheet` y `ConfirmSheet`, al
+  borrar la fila que abrió la hoja, se queda en la lista. En `ScreenState`, al pulsar Reintentar, se
+  queda en la pantalla.
+
 ## 1.0.3
 
 ### Patch Changes
