@@ -25,7 +25,15 @@ function handleRetry() {
   restoreFocus = rememberFocus()
   emit('retry')
 }
-watch(() => state, () => restoreFocus?.(), { flush: 'post' })
+watch(
+  () => state,
+  () => {
+    restoreFocus?.()
+    // Si ha vuelto a fallar, el reintento ha terminado.
+    if (state === 'error') restoreFocus = undefined
+  },
+  { flush: 'post' },
+)
 onBeforeUnmount(() => restoreFocus?.())
 </script>
 
