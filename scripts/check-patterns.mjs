@@ -2,6 +2,7 @@
 // Uso: node scripts/check-patterns.mjs
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { propProblems } from './lib/contract-props.mjs'
 import { layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { root } from './lib/tokens.mjs'
@@ -37,8 +38,7 @@ for (const name of names) {
 
   // Props, eventos (onX) y slot por defecto (children), con los nombres neutros del contrato.
   const fromCode = propsFromCode('patterns', name)
-  const inCode = fromCode.map(({ prop }) => prop.name)
-  if (!same(inCode, (contract.props ?? []).map((p) => p.name))) fail(`las props del código [${inCode}] no coinciden con las del contrato`)
+  for (const problem of propProblems(fromCode, contract.props)) fail(problem)
   for (const { prop, description } of fromCode) if (!description) fail(`"${prop.name}" no tiene comentario`)
 }
 

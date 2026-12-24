@@ -33,3 +33,14 @@ test('los patrones del sistema no dan ningún aviso', () => {
   assert.ok(names.length >= 5)
   for (const name of names) assert.deepEqual(layerProblems(readFileSync(join(dir, name, `${name}.vue`), 'utf8')), [], name)
 })
+
+test('un role que depende de una condición también cuenta, pero no una comparación', () => {
+  assert.equal(layerProblems('<div :role="x ? \'button\' : undefined">Hola</div>').length, 1)
+  assert.deepEqual(layerProblems('<div :role="type === \'button\' ? \'status\' : \'alert\'">Hola</div>'), [])
+})
+
+test('un comentario puede nombrar un control, y una dirección no es un comentario', () => {
+  assert.deepEqual(layerProblems('<!-- Antes era un <button>. --><p>Hola</p>'), [])
+  assert.deepEqual(layerProblems('// Antes era un <button>.\n<p>Hola</p>'), [])
+  assert.equal(layerProblems('https://robur.dev <button>Hola</button>').length, 1)
+})
