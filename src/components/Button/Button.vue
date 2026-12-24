@@ -18,6 +18,13 @@ const VARIANTS = {
   text: 'px-2 py-2 bg-transparent text-action',
 }
 
+// El texto va en su propia caja: una palabra más larga que el botón parte, pero en una fila estrecha
+// «Cancelar» no se corta por la mitad. Con un icono, la caja los separa.
+const LABEL = [
+  'min-w-0 wrap-break-word',
+  'has-aria-hidden:inline-flex has-aria-hidden:items-center has-aria-hidden:justify-center has-aria-hidden:gap-2 has-aria-hidden:wrap-anywhere',
+].join(' ')
+
 // Todo lo que acepta un <button> nativo (disabled, type, @click…) llega por los atributos, no como props.
 export type ButtonProps = Props & ButtonHTMLAttributes
 
@@ -45,7 +52,7 @@ function blockWhileLoading(event: MouseEvent) {
     v-bind="{ ...attrs, ...busy }"
     @click.capture="blockWhileLoading"
     :class="[
-      'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-pill wrap-anywhere',
+      'inline-flex h-fit min-h-11 max-w-full items-center justify-center rounded-pill',
       'text-title transition active:scale-98',
       'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
       'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100',
@@ -53,7 +60,6 @@ function blockWhileLoading(event: MouseEvent) {
       VARIANTS[variant],
     ]"
   >
-    <template v-if="loading">Guardando…</template>
-    <slot v-else />
+    <span :class="LABEL"><slot /></span>
   </button>
 </template>

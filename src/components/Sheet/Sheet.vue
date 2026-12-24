@@ -30,6 +30,20 @@ function sync() {
 }
 onMounted(sync)
 watch(() => open, sync, { flush: 'post' })
+
+// La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa.
+function handleCancel(event: Event) {
+  if (event.target !== dialog.value) return
+  event.preventDefault()
+  emit('close')
+}
+
+// A la segunda Escape seguida, Chrome cierra sin preguntar: si seguía abierta, se vuelve a abrir.
+function handleClose() {
+  if (!open) return
+  dialog.value?.showModal()
+  emit('close')
+}
 </script>
 
 <template>
@@ -37,7 +51,8 @@ watch(() => open, sync, { flush: 'post' })
     ref="dialog"
     :aria-labelledby="titleId"
     class="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto w-full max-w-120 rounded-t-xl bg-surface text-primary shadow-md backdrop:bg-overlay"
-    @close="emit('close')"
+    @cancel="handleCancel"
+    @close="handleClose"
     @click="$event.target === dialog && emit('close')"
   >
     <div class="p-5 pb-8">

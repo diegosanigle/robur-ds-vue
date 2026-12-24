@@ -11,7 +11,7 @@ export interface ConfirmSheetProps {
   description: string
   /** Texto del botón que confirma: el verbo de la acción («Borrar sesión»). */
   confirmLabel: string
-  /** La confirmación está en curso: bloquea los botones. */
+  /** La confirmación está en curso: bloquea los botones y la hoja no se puede cerrar. */
   loading?: boolean
 }
 
@@ -22,10 +22,15 @@ const emit = defineEmits<{
   /** Se emite al cancelar o al cerrar la hoja. */
   cancel: []
 }>()
+
+// La acción ya está en marcha: cerrar la hoja parecería cancelarla.
+function handleClose() {
+  if (!loading) emit('cancel')
+}
 </script>
 
 <template>
-  <Sheet :open="open" :title="title" @close="emit('cancel')">
+  <Sheet :open="open" :title="title" @close="handleClose">
     <p class="text-body text-secondary">{{ description }}</p>
     <div class="mt-6 flex flex-col gap-3">
       <Button variant="danger" full-width :loading="loading" @click="emit('confirm')">{{ confirmLabel }}</Button>

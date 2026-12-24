@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { ref } from 'vue'
+import { Icon } from '../Icon'
 import Button from './Button.vue'
 import type { ButtonProps } from './Button.vue'
 
@@ -39,7 +40,42 @@ export const Disabled: Story = {
   },
 }
 
-export const Loading: Story = { args: { loading: true } }
+/** Mientras carga, el botón conserva su texto: sirve igual para guardar que para borrar. */
+export const Loading: Story = {
+  args: { loading: true },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Guardar sesión' })
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+  },
+}
+
+/** Junto a un botón de varias líneas, el corto no se estira en alto ni parte su palabra. */
+export const EnFila: Story = {
+  render: () => ({
+    components: { Button },
+    template: `
+      <div class="flex w-80 gap-3">
+        <Button variant="danger">Borrar la sesión y todos sus ejercicios</Button>
+        <Button variant="secondary">Cancelar</Button>
+      </div>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const [long, short] = within(canvasElement).getAllByRole('button')
+    await expect(short.offsetHeight).toBeLessThan(long.offsetHeight)
+  },
+}
+
+/** Un icono delante del texto, con su hueco. */
+export const ConIcono: Story = {
+  render: () => ({ components: { Button, Icon }, template: '<Button><Icon name="check" />Guardar sesión</Button>' }),
+  play: async ({ canvasElement }) => {
+    const label = within(canvasElement).getByRole('button', { name: 'Guardar sesión' }).querySelector('span')!
+    await expect(getComputedStyle(label).display).toContain('flex')
+    await expect(getComputedStyle(label).columnGap).toBe('8px')
+  },
+}
 
 export const FullWidth: Story = {
   args: { fullWidth: true },

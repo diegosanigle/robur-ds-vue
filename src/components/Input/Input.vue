@@ -23,9 +23,10 @@ const value = defineModel<string>()
 
 const attrs = useAttrs()
 const autoId = useId()
-const inputId = computed(() => (attrs.id as string | undefined) ?? autoId)
+const inputId = computed(() => (attrs.id as string | undefined) || autoId)
 const messageId = computed(() => `${inputId.value}-message`)
 const message = computed(() => error || hint)
+const invalid = computed(() => (error ? true : (attrs as InputHTMLAttributes)['aria-invalid']))
 /** La descripción puesta desde fuera se suma al mensaje, no lo sustituye. */
 const describedBy = computed(
   () => [attrs['aria-describedby'], message.value && messageId.value].filter(Boolean).join(' ') || undefined,
@@ -33,14 +34,14 @@ const describedBy = computed(
 </script>
 
 <template>
-  <div class="flex flex-col gap-1.5 wrap-anywhere">
-    <label :for="inputId" class="text-control text-primary">{{ label }}</label>
+  <div class="flex flex-col wrap-anywhere">
+    <label :for="inputId" class="mb-1.5 text-control text-primary">{{ label }}</label>
     <input
       v-bind="attrs"
       :id="inputId"
       v-model="value"
       :inputmode="numeric ? 'decimal' : undefined"
-      :aria-invalid="error ? true : undefined"
+      :aria-invalid="invalid"
       :aria-describedby="describedBy"
       :class="[
         'min-h-11 w-full rounded-md border bg-surface p-3.5 text-primary shadow-sm',
@@ -51,6 +52,10 @@ const describedBy = computed(
         numeric ? 'text-right text-h3 tabular-nums' : 'text-body',
       ]"
     />
-    <p v-if="message" :id="messageId" :class="['text-sm', error ? 'text-danger' : 'text-tertiary']">{{ message }}</p>
+    <!-- Siempre en la página, también vacía: así el lector de pantalla anuncia el error que llega después. -->
+    <div aria-live="polite">
+      <p v-if="error" :id="messageId" class="mt-1.5 text-sm text-danger">{{ error }}</p>
+    </div>
+    <p v-if="hint && !error" :id="messageId" class="mt-1.5 text-sm text-tertiary">{{ hint }}</p>
   </div>
 </template>

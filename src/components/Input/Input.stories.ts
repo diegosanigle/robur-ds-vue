@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { ref } from 'vue'
 import Input from './Input.vue'
 import type { InputProps } from './Input.vue'
@@ -47,12 +47,30 @@ export const Teclado: Story = {
   },
 }
 
+/** El error que aparece después se anuncia: la zona que avisa ya estaba en la página, vacía. */
+export const ErrorDespues: Story = {
+  render: (args) => ({
+    components: { Input },
+    setup: () => ({ args, error: ref('') }),
+    template: `<Input v-bind="args" :error="error" @blur="error = 'Escribe un nombre para el ejercicio.'" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const live = canvasElement.querySelector<HTMLElement>('[aria-live="polite"]')!
+    const field = within(canvasElement).getByLabelText('Nombre del ejercicio')
+    await expect(live).toBeEmptyDOMElement()
+    await userEvent.tab()
+    await userEvent.tab()
+    await waitFor(() => expect(live).toHaveTextContent('Escribe un nombre para el ejercicio.'))
+    await expect(field).toHaveAccessibleDescription('Escribe un nombre para el ejercicio.')
+  },
+}
+
 const LARGO =
   'Nombre del ejercicio tal y como quieres verlo en la biblioteca y en el historial: Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
 
-/** Textos largos, también sin espacios, a 320 px, un error que se vacía y una descripción puesta desde fuera. */
+/** Textos largos, también sin espacios, a 320 px, un error que se vacía, una descripción puesta desde fuera y atributos vacíos o contradictorios. */
 export const CasosLimite: Story = {
-  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota' },
+  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota', 'aria-invalid': false, id: '' },
   render: (args) => ({
     components: { Input },
     setup: () => ({ args, error: ref(args.error) }),

@@ -34,6 +34,9 @@ const GROUPS = [
 ]
 const groupAt = (code, index) => GROUPS.find(([re]) => re.test(code.slice(Math.max(0, index - 40), index)))?.[1]
 
+// Clases que cambian el aspecto de una pieza. En `class` solo va lo que la coloca: márgenes, ancho, alineación.
+const LOOKS = /^(p[trblxyse]?|bg|text|border|rounded|shadow|ring|font)(-|$)/
+
 // Clases de medida: su valor entre corchetes tiene un paso equivalente en la escala.
 const SPACING = /^-?(p[trblxyse]?|m[trblxyse]?|gap(-[xy])?|space-[xy]|w|h|size|min-w|max-w|min-h|max-h|inset(-[xy])?|top|right|bottom|left|translate-[xy])$/
 function scaleHint(cls, data) {
@@ -131,6 +134,11 @@ export function validate(code, data, { level = 'screen' } = {}) {
       const prop = piece.props.find((p) => p.name === propName)
       // Un valor enlazado solo se puede comprobar si es un texto literal: :variant="'danger'".
       const value = bound ? /^'([^']*)'$/.exec(text ?? '')?.[1] : event ? undefined : text
+      if (prop?.required && prop.type === 'string' && value?.trim() === '') add('empty-name', 'error', `${name}: "${bare}" está vacío y la pieza se queda sin nombre.`, at(m.index))
+      if (bare === 'class' && value) {
+        const looks = value.split(/\s+/).filter((cls) => LOOKS.test(cls.split(':').pop()) && !NEUTRAL.text.test(cls.split(':').pop().replace(/^text-/, '')))
+        if (looks.length) add('piece-class', 'warning', `${name}: "${looks.join(' ')}" cambia el aspecto de la pieza, y no siempre gana a sus propias clases. Usa una variante o propón una; class es para colocarla.`, at(m.index))
+      }
       if (!prop) {
         if (piece.extends || ['key', 'ref'].includes(bare)) continue
         if (event) add('unknown-prop', 'error', `${name} no emite el evento "${bare}". Eventos: ${piece.props.filter((p) => p.type === 'function').map((p) => camel(p.name[2].toLowerCase() + p.name.slice(3))).join(', ') || 'ninguno'}.`, at(m.index))
@@ -146,6 +154,13 @@ export function validate(code, data, { level = 'screen' } = {}) {
       const label = prop.type === 'function' ? `el evento obligatorio "${prop.name[2].toLowerCase() + prop.name.slice(3)}"` : `la prop obligatoria "${prop.name}"`
       add('missing-prop', 'error', `A ${name} le falta ${label}.`, at(m.index))
     }
+  }
+
+  // Un botón sin texto. Se mira aparte porque el texto va entre las etiquetas, no en una prop.
+  for (const m of template.matchAll(/<([A-Z]\w*|[a-z]+(?:-[a-z]+)+)((?:\s+[:@#]?[\w.:-]+(?:=(?:"[^"]*"|'[^']*'))?)*)\s*(?:\/>|>\s*<\/\1>)/g)) {
+    const piece = pieces[pascal(m[1])]
+    const needsText = piece?.extends === 'button' && piece.props.some((p) => p.name === 'children' && p.required)
+    if (needsText && !/\sv-(text|html)=/.test(m[2])) add('empty-name', 'error', `${pascal(m[1])} no tiene texto: la pieza se queda sin nombre.`, at(m.index))
   }
 
   // 6. Reglas de composición que se pueden contar.

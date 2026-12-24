@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { ref } from 'vue'
 import Select from './Select.vue'
 import type { SelectProps } from './Select.vue'
@@ -51,12 +51,30 @@ export const Teclado: Story = {
   },
 }
 
+/** El error que aparece después se anuncia: la zona que avisa ya estaba en la página, vacía. */
+export const ErrorDespues: Story = {
+  render: (args) => ({
+    components: { Select },
+    setup: () => ({ args, error: ref('') }),
+    template: `<Select v-bind="args" :error="error" @blur="error = 'Elige un ejercicio.'" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const live = canvasElement.querySelector<HTMLElement>('[aria-live="polite"]')!
+    const field = within(canvasElement).getByLabelText('Ejercicio')
+    await expect(live).toBeEmptyDOMElement()
+    await userEvent.tab()
+    await userEvent.tab()
+    await waitFor(() => expect(live).toHaveTextContent('Elige un ejercicio.'))
+    await expect(field).toHaveAccessibleDescription('Elige un ejercicio.')
+  },
+}
+
 const LARGO =
   'Nombre del ejercicio tal y como quieres verlo en la biblioteca y en el historial: Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
 
-/** Textos largos, también sin espacios, a 320 px, un error que se vacía y una descripción puesta desde fuera. */
+/** Textos largos, también sin espacios, a 320 px, un error que se vacía, una descripción puesta desde fuera y atributos vacíos o contradictorios. */
 export const CasosLimite: Story = {
-  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota' },
+  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota', 'aria-invalid': false, id: '' },
   render: (args) => ({
     components: { Select },
     setup: () => ({ args, error: ref(args.error) }),

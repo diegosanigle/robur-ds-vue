@@ -45,6 +45,25 @@ test('sin nada obsoleto no hay avisos de obsoleto', () => {
   assert.equal(issues.filter((i) => i.rule.startsWith('deprecated-')).length, 0)
 })
 
+test('una etiqueta o un botón vacíos dan error: el control se queda sin nombre', () => {
+  const empty = (code) => validate(code, real()).filter((i) => i.rule === 'empty-name').length
+  assert.equal(empty('<Input label="" />'), 1)
+  assert.equal(empty('<Input label=" " />'), 1)
+  assert.equal(empty('<Button></Button>'), 1)
+  assert.equal(empty('<Button @click="save"></Button>'), 1)
+  assert.equal(empty('<Input label="Peso (kg)" hint="" />'), 0)
+  assert.equal(empty('<Button @click="save">Guardar sesión</Button>'), 0)
+  assert.equal(empty('<Button>{{ label }}</Button>'), 0)
+})
+
+test('class en una pieza solo la coloca: cambiar su aspecto da un aviso', () => {
+  const looks = (code) => validate(code, real()).filter((i) => i.rule === 'piece-class').length
+  assert.equal(looks('<Button class="bg-surface p-2">Guardar sesión</Button>'), 1)
+  assert.equal(looks('<Button class="hover:text-danger">Guardar sesión</Button>'), 1)
+  assert.equal(looks('<Button class="mt-4 self-start">Guardar sesión</Button>'), 0)
+  assert.equal(looks('<div class="bg-surface p-2">Hola</div>'), 0)
+})
+
 // Token sugerido: el validador propone, no decide.
 const real = () => JSON.parse(readFileSync(join(root, 'mcp', 'data.json'), 'utf8'))
 const message = (code, rule) => validate(code, real()).find((i) => i.rule === rule)?.message ?? ''

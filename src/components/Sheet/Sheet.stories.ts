@@ -46,6 +46,26 @@ export const Interaccion: Story = {
   },
 }
 
+const closed = fn()
+
+/** Con Escape avisa una sola vez, y se cierra porque la pantalla cambia `open`. */
+export const Escape: Story = {
+  render: (args) => ({
+    components: { Sheet },
+    setup: () => ({ args, closed, open: ref(true) }),
+    template: `<Sheet v-bind="args" :open="open" @close="closed(); open = false">${content}</Sheet>`,
+  }),
+  play: async ({ canvasElement }) => {
+    closed.mockClear()
+    const sheet = within(canvasElement).getByRole<HTMLDialogElement>('dialog', { name: 'Semana 14' })
+    // Lo que lanza el navegador con Escape: primero `cancel` y, si nadie lo impide, `close`.
+    if (sheet.dispatchEvent(new Event('cancel', { cancelable: true }))) sheet.close()
+    await waitFor(() => expect(sheet).not.toBeVisible())
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(closed).toHaveBeenCalledOnce()
+  },
+}
+
 /** Sin ratón: Enter la abre, el foco va a Cerrar, Enter la cierra y el foco vuelve al botón. */
 export const Teclado: Story = {
   args: Interaccion.args,
