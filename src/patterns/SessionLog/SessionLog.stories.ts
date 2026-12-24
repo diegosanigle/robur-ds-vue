@@ -120,3 +120,14 @@ export const Teclado: Story = {
     await expect(args.onSave).toHaveBeenCalledOnce()
   },
 }
+
+/** Si la app no acepta el cambio, el ejercicio sigue sin marcar: nadie cree que registró algo que no se guardó. */
+export const CambioRechazado: Story = {
+  play: async ({ canvasElement, args }) => {
+    const checkbox = within(canvasElement).getByRole('checkbox', { name: 'Press de hombro' })
+    await userEvent.click(checkbox)
+    await expect(args.onExerciseChange).toHaveBeenCalledOnce()
+    await expect(args.onExerciseChange).toHaveBeenLastCalledWith('press', true)
+    await waitFor(() => expect(checkbox).not.toBeChecked())
+  },
+}

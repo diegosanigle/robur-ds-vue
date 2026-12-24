@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useAttrs, useId } from 'vue'
+import { computed, nextTick, useAttrs, useId } from 'vue'
 import type { InputHTMLAttributes } from 'vue'
 
 interface Props {
@@ -24,6 +24,13 @@ const labelId = computed(() => `${inputId.value}-label`)
 const hintId = computed(() => `${inputId.value}-hint`)
 // La clase que llegue de fuera va al contenedor; el resto, a la casilla.
 const inputAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'class')))
+
+/** El navegador marca la casilla al pulsarla. Si la pantalla no acepta el cambio, vuelve a lo que dice `v-model`. */
+async function sync(event: Event) {
+  const input = event.target as HTMLInputElement
+  await nextTick()
+  input.checked = checked.value ?? false
+}
 </script>
 
 <template>
@@ -34,6 +41,7 @@ const inputAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filte
         :id="inputId"
         v-model="checked"
         type="checkbox"
+        @change="sync"
         :aria-labelledby="labelId"
         :aria-describedby="hint ? hintId : undefined"
         :class="[
