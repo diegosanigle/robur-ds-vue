@@ -1,5 +1,11 @@
 # @robur-ds/vue
 
+## 1.0.9
+
+### Patch Changes
+
+- [`712e601`](https://github.com/diegosanigle/robur-ds-vue/commit/712e601a2f3cb4f5bb7a2b7657d16c733e35ab19) Thanks [@diegosanigle](https://github.com/diegosanigle)! - `BarChart`: si las cifras no caben sobre sus barras, toda la gráfica pasa a miles o a millones y lo dice bajo el título («En miles»). El lector de pantalla sigue leyendo la cifra exacta.
+
 ## 1.0.8
 
 ### Patch Changes
