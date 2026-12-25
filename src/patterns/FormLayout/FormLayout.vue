@@ -8,7 +8,7 @@ export interface FormLayoutProps {
   submitLabel: string
   /** Texto del botón para salir sin guardar. Si no se pasa, no hay botón. */
   cancelLabel?: string
-  /** El envío está en curso: bloquea el botón principal. */
+  /** El envío está en curso: bloquea los dos botones. */
   submitting?: boolean
 }
 
@@ -31,7 +31,7 @@ defineSlots<{
     <div class="flex flex-col gap-4"><slot /></div>
     <div class="flex flex-col gap-2">
       <Button type="submit" full-width :loading="submitting">{{ submitLabel }}</Button>
-      <Button v-if="cancelLabel" variant="secondary" full-width @click="emit('cancel')">{{ cancelLabel }}</Button>
+      <Button v-if="cancelLabel" variant="secondary" full-width :disabled="submitting" @click="emit('cancel')">{{ cancelLabel }}</Button>
     </div>
   </form>
 </template>

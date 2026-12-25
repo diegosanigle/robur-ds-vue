@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { Checkbox } from '../../components/Checkbox'
 import { Input } from '../../components/Input'
+import { Select } from '../../components/Select'
 import FormLayout from './FormLayout.vue'
 import type { FormLayoutProps } from './FormLayout.vue'
 
@@ -51,6 +53,10 @@ export const Enviando: Story = {
     await userEvent.type(canvas.getByLabelText('Nombre'), 'Sentadilla{Enter}')
     await userEvent.click(save)
     await expect(args.onSubmit).not.toHaveBeenCalled()
+    // Salir no detendría el envío: Cancelar espera.
+    await expect(canvas.getByRole('button', { name: 'Cancelar' })).toBeDisabled()
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancelar' }))
+    await expect(args.onCancel).not.toHaveBeenCalled()
   },
 }
 
@@ -76,12 +82,22 @@ export const CasosLimite: Story = {
   },
 }
 
+/** Una acción principal lleva fondo; una secundaria, solo borde. */
+const filled = (element: Element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)'
+const width = (element: Element) => Math.round(element.getBoundingClientRect().width)
+
 /** Cancelar avisa y no envía. */
 export const Cancelar: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('heading', { name: 'Nuevo ejercicio' })).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'Cancelar' }))
+    // Una sola acción principal, con fondo; las dos ocupan todo el ancho.
+    const save = canvas.getByRole('button', { name: 'Guardar ejercicio' })
+    const cancel = canvas.getByRole('button', { name: 'Cancelar' })
+    await expect(filled(save)).toBe(true)
+    await expect(filled(cancel)).toBe(false)
+    for (const button of [save, cancel]) await expect(width(button)).toBe(width(canvasElement.querySelector('form')!))
+    await userEvent.click(cancel)
     await expect(args.onCancel).toHaveBeenCalledOnce()
     await expect(args.onSubmit).not.toHaveBeenCalled()
   },
@@ -101,5 +117,33 @@ export const Teclado: Story = {
     await expect(canvas.getByRole('button', { name: 'Cancelar' })).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await expect(args.onCancel).toHaveBeenCalledOnce()
+  },
+}
+
+/** Intro envía desde cualquier campo: también desde una lista y desde una casilla. */
+export const IntroEnCadaCampo: Story = {
+  render: (args) => ({
+    components: { FormLayout, Input, Select, Checkbox },
+    setup: () => ({ args, options: [{ value: 'empuje', label: 'Empuje' }, { value: 'tiron', label: 'Tirón' }] }),
+    template: '<FormLayout v-bind="args"><Input label="Nombre" /><Select label="Tipo de día" :options="options" /><Checkbox label="Favorito" /></FormLayout>',
+  }),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // En un <select> lo hace el navegador con la tecla de verdad, y userEvent no lo imita.
+    for (const [index, element] of [canvas.getByLabelText('Nombre'), canvas.getByRole('checkbox', { name: 'Favorito' })].entries()) {
+      element.focus()
+      await userEvent.keyboard('{Enter}')
+      await expect(args.onSubmit).toHaveBeenCalledTimes(index + 1)
+    }
+  },
+}
+
+/** Sin texto para cancelar no hay botón, ni siquiera vacío. */
+export const SinCancelar: Story = {
+  args: { cancelLabel: undefined },
+  play: async ({ canvasElement }) => {
+    const buttons = within(canvasElement).getAllByRole('button')
+    await expect(buttons).toHaveLength(1)
+    await expect(buttons[0]).toHaveTextContent('Guardar ejercicio')
   },
 }

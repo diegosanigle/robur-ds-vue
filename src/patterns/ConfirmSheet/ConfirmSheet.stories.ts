@@ -52,9 +52,15 @@ export const Loading: Story = {
 export const Interaccion: Story = {
   play: async ({ canvasElement, args }) => {
     const dialog = within(canvasElement.ownerDocument.body).getByRole('dialog', { name: '¿Borrar esta sesión?' })
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Borrar sesión' }))
+    // Ninguna de las dos lleva fondo; la de borrar va en el color de peligro. Las dos miden lo mismo.
+    const danger = within(dialog).getByRole('button', { name: 'Borrar sesión' })
+    const secondary = within(dialog).getByRole('button', { name: 'Cancelar' })
+    await expect(getComputedStyle(danger).color).not.toBe(getComputedStyle(secondary).color)
+    await expect(danger.offsetWidth).toBe(secondary.offsetWidth)
+    await expect(danger.getBoundingClientRect().top).toBeLessThan(secondary.getBoundingClientRect().top)
+    await userEvent.click(danger)
     await expect(args.onConfirm).toHaveBeenCalledOnce()
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
+    await userEvent.click(secondary)
     await expect(args.onCancel).toHaveBeenCalledOnce()
   },
 }
@@ -139,5 +145,8 @@ export const CerrarCancela: Story = {
     // Lo que lanza el navegador con Escape.
     dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
     await expect(args.onCancel).toHaveBeenCalledTimes(2)
+    // Y tocando fuera: el toque le llega al propio <dialog>.
+    await userEvent.click(dialog)
+    await expect(args.onCancel).toHaveBeenCalledTimes(3)
   },
 }

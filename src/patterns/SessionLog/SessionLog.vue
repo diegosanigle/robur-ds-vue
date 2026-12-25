@@ -10,7 +10,7 @@ export interface SessionLogProps {
   dayType: string
   /** Los ejercicios del día elegido. */
   exercises: { id: string; name: string; target?: string; completed: boolean }[]
-  /** El guardado está en curso. */
+  /** El guardado está en curso: no se guarda otra vez ni se aceptan cambios. */
   saving?: boolean
 }
 
@@ -23,13 +23,21 @@ const emit = defineEmits<{
   /** Se emite al guardar la sesión. */
   save: []
 }>()
+
+// Mientras se guarda, lo que se ve es lo que se está guardando: los cambios no salen de aquí.
+function handleDayType(type: string) {
+  if (!saving) emit('dayTypeChange', type)
+}
+function handleExercise(id: string, completed: boolean) {
+  if (!saving) emit('exerciseChange', id, completed)
+}
 </script>
 
 <template>
   <section class="flex flex-col gap-6">
     <h2 class="text-h2 text-primary">Registrar sesión</h2>
     <div role="group" aria-label="Tipo de día" class="flex flex-wrap gap-2">
-      <Chip v-for="type in dayTypes" :key="type" :selected="type === dayType" @click="emit('dayTypeChange', type)">{{ type }}</Chip>
+      <Chip v-for="type in dayTypes" :key="type" :selected="type === dayType" @click="handleDayType(type)">{{ type }}</Chip>
     </div>
     <ul class="flex flex-col gap-4">
       <li v-for="exercise in exercises" :key="exercise.id">
@@ -37,7 +45,7 @@ const emit = defineEmits<{
           :name="exercise.name"
           :target="exercise.target"
           :completed="exercise.completed"
-          @completed-change="emit('exerciseChange', exercise.id, $event)"
+          @completed-change="handleExercise(exercise.id, $event)"
         />
       </li>
     </ul>

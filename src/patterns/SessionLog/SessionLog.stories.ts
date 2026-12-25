@@ -41,7 +41,7 @@ type Story = StoryObj<Args>
 
 export const Default: Story = {}
 
-/** Mientras se guarda, el botón no guarda otra vez. */
+/** Mientras se guarda, el botón no guarda otra vez y no se aceptan cambios. */
 export const Guardando: Story = {
   args: { saving: true },
   play: async ({ canvasElement, args }) => {
@@ -49,6 +49,13 @@ export const Guardando: Story = {
     await expect(save).toHaveAttribute('aria-busy', 'true')
     await userEvent.click(save)
     await expect(args.onSave).not.toHaveBeenCalled()
+    // Lo que se ve es lo que se está guardando: ni el tipo de día ni los ejercicios cambian.
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Tirón' }))
+    const checkbox = within(canvasElement).getByRole('checkbox', { name: 'Press de hombro' })
+    await userEvent.click(checkbox)
+    await waitFor(() => expect(checkbox).not.toBeChecked())
+    await expect(args.onDayTypeChange).not.toHaveBeenCalled()
+    await expect(args.onExerciseChange).not.toHaveBeenCalled()
   },
 }
 
@@ -129,5 +136,22 @@ export const CambioRechazado: Story = {
     await expect(args.onExerciseChange).toHaveBeenCalledOnce()
     await expect(args.onExerciseChange).toHaveBeenLastCalledWith('press', true)
     await waitFor(() => expect(checkbox).not.toBeChecked())
+  },
+}
+
+/** Ni barra de progreso ni recuento, y un ejercicio sin marcar no se señala. */
+export const SinObjetivos: Story = {
+  args: { exercises: PLAN.Empuje.map((exercise) => ({ ...exercise, completed: exercise.id === 'press' })) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const log = canvasElement.querySelector('section')!
+    await expect(log).toHaveTextContent(
+      /^Registrar sesión\s*Empuje\s*Tirón\s*Pierna\s*Press de hombro\s*3 series × 12 reps\s*Flexiones\s*3 series × 15 reps\s*Guardar sesión$/,
+    )
+    await expect(log.querySelectorAll('[role="progressbar"], progress, meter')).toHaveLength(0)
+    // Guardar es la única acción principal y ocupa todo el ancho.
+    const save = canvas.getByRole('button', { name: 'Guardar sesión' })
+    await expect(getComputedStyle(save).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    await expect(Math.round(save.getBoundingClientRect().width)).toBe(Math.round(log.getBoundingClientRect().width))
   },
 }
