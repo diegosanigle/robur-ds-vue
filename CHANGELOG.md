@@ -1,5 +1,15 @@
 # @robur-ds/vue
 
+## 1.0.6
+
+### Patch Changes
+
+- [`0e4cdd0`](https://github.com/diegosanigle/robur-ds-vue/commit/0e4cdd0acfbc9a3b3bc4ae761fd6b8971baf10cd) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Si la pantalla no acepta un cambio, `Input`, `Select`, `Checkbox`, `ExerciseRow` y `SessionLog` vuelven a lo
+  que dicen los datos. Antes seguían mostrando lo que la persona había escrito, elegido o marcado.
+
+  Con `v-model` no tienes que cambiar nada. Si pasas un `:model-value` que nunca cambia y guardas lo escrito en
+  otra variable al oír `@update:model-value`, usa `v-model`: ahora el campo muestra siempre `:model-value`.
+
 ## 1.0.5
 
 ### Patch Changes
