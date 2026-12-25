@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useAttrs, useId } from 'vue'
+import { computed, getCurrentInstance, nextTick, useAttrs, useId } from 'vue'
 import type { InputHTMLAttributes } from 'vue'
 
 interface Props {
@@ -31,6 +31,13 @@ const invalid = computed(() => (error ? true : (attrs as InputHTMLAttributes)['a
 const describedBy = computed(
   () => [attrs['aria-describedby'], message.value && messageId.value].filter(Boolean).join(' ') || undefined,
 )
+
+const instance = getCurrentInstance()
+/** El navegador ya muestra lo nuevo. Si la pantalla no lo acepta, el campo se pinta otra vez con lo que dice `v-model`. */
+async function sync() {
+  await nextTick()
+  instance?.proxy?.$forceUpdate()
+}
 </script>
 
 <template>
@@ -40,6 +47,7 @@ const describedBy = computed(
       v-bind="attrs"
       :id="inputId"
       v-model="value"
+      @input="sync"
       :inputmode="numeric ? 'decimal' : undefined"
       :aria-invalid="invalid"
       :aria-describedby="describedBy"

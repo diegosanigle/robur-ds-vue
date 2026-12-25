@@ -1,5 +1,6 @@
+import { ref } from 'vue'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import Checkbox from './Checkbox.vue'
 import type { CheckboxProps } from './Checkbox.vue'
 
@@ -44,5 +45,32 @@ export const Teclado: Story = {
     await expect(checkbox).toBeChecked()
     await userEvent.keyboard(' ')
     await expect(checkbox).not.toBeChecked()
+  },
+}
+
+const onCambio = fn()
+
+/** Si la app no acepta el cambio, la casilla sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: (args) => ({
+    components: { Checkbox },
+    setup() {
+      const value = ref(false)
+      const change = (next: boolean) => {
+        onCambio(next)
+      }
+      return { args, value, change }
+    },
+    template: '<Checkbox v-bind="args" :model-value="value" @update:model-value="change" />',
+  }),
+  play: async ({ canvasElement }) => {
+    const checkbox = within(canvasElement).getByRole('checkbox', { name: 'Flexiones' })
+    // Dos veces: cada intento se avisa.
+    for (const times of [1, 2]) {
+      await userEvent.click(checkbox)
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith(true)
+      await waitFor(() => expect(checkbox).not.toBeChecked())
+    }
   },
 }

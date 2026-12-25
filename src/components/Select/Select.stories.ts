@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { ref } from 'vue'
 import Select from './Select.vue'
 import type { SelectProps } from './Select.vue'
@@ -100,5 +100,35 @@ export const CasosLimite: Story = {
     await expect(field).toBeValid()
     await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
     await expect(field).toHaveAccessibleDescription('Solo lo ves tú. Podrás cambiarlo después.')
+  },
+}
+
+const onCambio = fn()
+
+/** Si la app no acepta la opción, el campo sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: (args) => ({
+    components: { Select },
+    setup() {
+      const value = ref('press')
+      const change = (next: string) => {
+        onCambio(next)
+        if (next !== 'sentadilla') value.value = next
+      }
+      return { args, value, change }
+    },
+    template: '<Select v-bind="args" :model-value="value" @update:model-value="change" />',
+  }),
+  play: async ({ canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: 'Ejercicio' })
+    // La misma opción dos veces: cada intento se avisa.
+    for (const times of [1, 2]) {
+      await userEvent.selectOptions(select, 'sentadilla')
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith('sentadilla')
+      await waitFor(() => expect(select).toHaveValue('press'))
+    }
+    await userEvent.selectOptions(select, 'remo')
+    await waitFor(() => expect(select).toHaveValue('remo'))
   },
 }
