@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { propProblems } from './lib/contract-props.mjs'
-import { layerProblems } from './lib/layer.mjs'
+import { codeFiles, layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { root } from './lib/tokens.mjs'
 import { propsFromCode } from './lib/vue-meta.mjs'
@@ -30,11 +30,13 @@ for (const name of names) {
   if (contract.name !== name) fail(`el contrato se llama "${contract.name}"`)
   for (const message of checkLifecycle(contract, 'pattern', VERSION)) errors.push(message)
 
-  const imported = [...code.matchAll(/from '\.\.\/\.\.\/components\/(\w+)'/g)].map((m) => m[1])
+  // Todo el código de la carpeta: un segundo fichero cumple las mismas reglas.
+  const files = codeFiles(join(dir, name)).map((path) => ({ path, text: readFileSync(file(path), 'utf8') }))
+  const imported = [...new Set(files.flatMap(({ text }) => [...text.matchAll(/from '(?:\.\.\/)+components\/(\w+)'/g)].map((m) => m[1])))]
   if (!same(imported, contract.components ?? [])) fail(`importa [${imported}] y el contrato declara components [${contract.components}]`)
   if (!imported.length) fail('no usa ningún componente del sistema')
 
-  for (const problem of layerProblems(code)) fail(problem)
+  for (const { path, text } of files) for (const problem of layerProblems(text)) fail(`${path}: ${problem}`)
 
   // Props, eventos (onX) y slot por defecto (children), con los nombres neutros del contrato.
   const fromCode = propsFromCode('patterns', name)
