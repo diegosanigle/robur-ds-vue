@@ -25,7 +25,7 @@ const inverse = computed(() => variant === 'inverse')
   <Card :variant="variant">
     <p :class="['text-label uppercase', inverse ? 'text-on-inverse-muted' : 'text-tertiary']">{{ label }}</p>
     <p :class="['mt-2 text-h1 tabular-nums', inverse ? SERIES[series] : '']">
-      {{ value }}<span v-if="unit" :class="['ml-1 text-title', inverse ? 'text-on-inverse-muted' : 'text-tertiary']">{{ unit }}</span>
+      <span :class="['whitespace-nowrap', unit ? 'mr-1' : '']">{{ value }}</span><!-- Aquí puede partir la línea: si no caben juntas, la unidad pasa a la siguiente. --><wbr /><span v-if="unit" :class="['text-title', inverse ? 'text-on-inverse-muted' : 'text-tertiary']">{{ unit }}</span>
     </p>
   </Card>
 </template>

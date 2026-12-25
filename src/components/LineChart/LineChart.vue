@@ -27,7 +27,6 @@ const points = computed(() => {
   const top = max.value + pad
   const bottom = min.value - pad
   return data.map((d, i) => ({
-    key: d.label,
     x: data.length === 1 ? 50 : (i / (data.length - 1)) * 100,
     y: ((top - d.value) / (top - bottom)) * 100,
   }))
@@ -51,8 +50,8 @@ const points = computed(() => {
             />
           </svg>
           <span
-            v-for="p in points"
-            :key="p.key"
+            v-for="(p, i) in points"
+            :key="i"
             :class="['absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-pill', DOT[series]]"
             :style="{ left: `${p.x}%`, top: `${p.y}%` }"
           />
@@ -62,13 +61,13 @@ const points = computed(() => {
           <span>{{ number.format(min) }}</span>
         </div>
       </div>
-      <div v-if="data.length" aria-hidden="true" :class="['flex justify-between text-label tabular-nums', muted]">
+      <div v-if="data.length" aria-hidden="true" :class="['flex justify-between gap-3 text-label tabular-nums', muted]">
         <span>{{ data[0].label }}</span>
-        <span v-if="data.length > 1">{{ data[data.length - 1].label }}</span>
+        <span v-if="data.length > 1" class="text-right">{{ data[data.length - 1].label }}</span>
       </div>
       <table class="sr-only">
         <tbody>
-          <tr v-for="d in data" :key="d.label">
+          <tr v-for="(d, i) in data" :key="i">
             <th scope="row">{{ d.label }}</th>
             <td>{{ number.format(d.value) }}</td>
           </tr>

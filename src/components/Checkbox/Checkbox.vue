@@ -19,9 +19,11 @@ const checked = defineModel<boolean>()
 
 const attrs = useAttrs()
 const autoId = useId()
-const inputId = computed(() => (attrs.id as string | undefined) ?? autoId)
+const inputId = computed(() => (attrs.id as string | undefined) || autoId)
 const labelId = computed(() => `${inputId.value}-label`)
 const hintId = computed(() => `${inputId.value}-hint`)
+// Una descripción puesta desde fuera se suma a la ayuda, no la sustituye.
+const describedBy = computed(() => [attrs['aria-describedby'], hint && hintId.value].filter(Boolean).join(' ') || undefined)
 // La clase que llegue de fuera va al contenedor; el resto, a la casilla.
 const inputAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'class')))
 
@@ -43,7 +45,7 @@ async function sync(event: Event) {
         type="checkbox"
         @change="sync"
         :aria-labelledby="labelId"
-        :aria-describedby="hint ? hintId : undefined"
+        :aria-describedby="describedBy"
         :class="[
           'peer col-start-1 row-start-1 size-6 cursor-pointer appearance-none rounded-xs border border-control bg-surface',
           'checked:border-transparent checked:bg-action',

@@ -74,3 +74,22 @@ export const CambioRechazado: Story = {
     }
   },
 }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Una etiqueta y una ayuda largas a 320 px, una descripción puesta desde fuera y un `id` vacío. */
+export const CasosLimite: Story = {
+  args: { label: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota', id: '' },
+  render: (args) => ({
+    components: { Checkbox },
+    setup: () => ({ args }),
+    template: `<div class="w-80"><Checkbox v-bind="args" /><p id="nota" class="text-sm text-secondary">Solo lo ves tú.</p></div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const checkbox = within(canvasElement).getByRole('checkbox', { name: LARGO })
+    const box = canvasElement.querySelector('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    await expect(checkbox.id).not.toBe('')
+    await expect(checkbox).toHaveAccessibleDescription('Solo lo ves tú. Podrás cambiarlo después.')
+  },
+}

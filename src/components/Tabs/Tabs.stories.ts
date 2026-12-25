@@ -56,3 +56,39 @@ export const Interaccion: Story = {
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Periodo: mes')
   },
 }
+
+/** Una etiqueta larga a 320 px, un valor con espacios, un valor que no existe y una flecha con Alt, que es del navegador. */
+export const CasosLimite: Story = {
+  args: {
+    tabs: [
+      { value: 'a', label: 'Mes' },
+      { value: 'b b', label: 'Entrenamientos completados' },
+      { value: 'c', label: 'Año' },
+    ],
+    value: 'b b',
+    onChange: fn(),
+  },
+  render: (args) => ({
+    components: { Tabs },
+    setup: () => ({ args }),
+    template: `<Tabs v-bind="args"><p class="text-body">Contenido</p></Tabs><Tabs v-bind="args" label="Sin activa" value="otra" />`,
+  }),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const [first, second] = canvas.getAllByRole('tablist').map((list) => within(list).getAllByRole('tab'))
+    const box = canvasElement.querySelector('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    const widths = first.map((tab) => Math.round(tab.getBoundingClientRect().width))
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1)
+    await expect(canvas.getByRole('tabpanel')).toHaveAccessibleName('Entrenamientos completados')
+
+    // Sin ninguna activa, se llega a la primera con Tab.
+    await expect(second[0]).toHaveAttribute('tabindex', '0')
+
+    first[1].focus()
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}')
+    await expect(args.onChange).not.toHaveBeenCalled()
+    await userEvent.keyboard('{ArrowLeft}')
+    await expect(args.onChange).toHaveBeenLastCalledWith('a')
+  },
+}

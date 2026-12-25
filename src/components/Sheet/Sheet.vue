@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, useId, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import { rememberFocus } from '../../utils/focus'
 
 export interface SheetProps {
@@ -22,6 +22,8 @@ defineSlots<{
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const titleId = useId()
 let restoreFocus: (() => void) | undefined
+// Quien pulsa dentro y suelta fuera, como al seleccionar un texto, no está tocando fuera.
+const pressedInside = ref(false)
 
 // <dialog> con showModal() ya atrapa el foco, cierra con Escape y devuelve el foco al cerrar.
 function sync() {
@@ -66,7 +68,8 @@ function handleClose() {
     class="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto w-full max-w-120 rounded-t-xl bg-surface text-primary shadow-md backdrop:bg-overlay"
     @cancel="handleCancel"
     @close="handleClose"
-    @click="$event.target === dialog && emit('close')"
+    @pointerdown="pressedInside = $event.target !== dialog"
+    @click="$event.target === dialog && !pressedInside && emit('close')"
   >
     <div class="p-5 pb-8">
       <div aria-hidden="true" class="mx-auto mb-2 w-9 rounded-pill border-t-4 border-default" />

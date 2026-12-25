@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useId, useTemplateRef } from 'vue'
+import { computed, useId, useTemplateRef } from 'vue'
 
 export interface TabsProps {
   /** Nombre del grupo de pestañas para lectores de pantalla. */
@@ -22,13 +22,16 @@ defineSlots<{
 
 const id = useId()
 const list = useTemplateRef<HTMLDivElement>('list')
+const active = computed(() => tabs.findIndex((tab) => tab.value === value))
 
 // Patrón de pestañas de WAI-ARIA: las flechas mueven el foco y la selección a la vez.
 function onKeydown(event: KeyboardEvent) {
-  const index = tabs.findIndex((tab) => tab.value === value)
+  // Con Alt, Ctrl o Cmd, la flecha es del navegador: por ejemplo, volver atrás.
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+  const index = active.value
   const moves: Record<string, number> = {
     ArrowRight: (index + 1) % tabs.length,
-    ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+    ArrowLeft: index > 0 ? index - 1 : tabs.length - 1,
     Home: 0,
     End: tabs.length - 1,
   }
@@ -44,16 +47,16 @@ function onKeydown(event: KeyboardEvent) {
   <div class="flex flex-col gap-4">
     <div ref="list" role="tablist" :aria-label="label" class="flex gap-1 rounded-pill bg-surface p-1" @keydown="onKeydown">
       <button
-        v-for="tab in tabs"
-        :id="`${id}-tab-${tab.value}`"
+        v-for="(tab, i) in tabs"
+        :id="`${id}-tab-${i}`"
         :key="tab.value"
         type="button"
         role="tab"
         :aria-selected="tab.value === value"
         :aria-controls="tab.value === value && $slots.default ? `${id}-panel` : undefined"
-        :tabindex="tab.value === value ? 0 : -1"
+        :tabindex="i === Math.max(active, 0) ? 0 : -1"
         :class="[
-          'min-h-11 flex-1 rounded-pill px-4 text-control transition active:scale-95',
+          'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition active:scale-95',
           tab.value === value ? 'bg-selected text-on-selected' : 'text-tertiary',
         ]"
         @click="emit('change', tab.value)"
@@ -61,7 +64,7 @@ function onKeydown(event: KeyboardEvent) {
         {{ tab.label }}
       </button>
     </div>
-    <div v-if="$slots.default" :id="`${id}-panel`" role="tabpanel" :aria-labelledby="`${id}-tab-${value}`" tabindex="0">
+    <div v-if="$slots.default" :id="`${id}-panel`" role="tabpanel" :aria-labelledby="active < 0 ? undefined : `${id}-tab-${active}`" tabindex="0">
       <slot />
     </div>
   </div>

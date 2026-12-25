@@ -26,17 +26,17 @@ const max = computed(() => Math.max(...data.map((d) => d.value), 0) || 1)
     <figure :aria-label="title" class="flex flex-col gap-3">
       <figcaption :class="['text-title', muted]">{{ title }}</figcaption>
       <div aria-hidden="true" class="flex h-40 items-end gap-1 pt-5">
-        <div v-for="d in data" :key="d.label" class="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
+        <div v-for="(d, i) in data" :key="i" class="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
           <span :class="['text-label tabular-nums', muted]">{{ d.value > 0 ? number.format(d.value) : '' }}</span>
           <span :class="['w-full shrink-0 rounded-t-xs', SERIES[series]]" :style="{ height: `${(d.value / max) * 100}%` }" />
         </div>
       </div>
       <div aria-hidden="true" class="flex gap-1">
-        <span v-for="d in data" :key="d.label" :class="['min-w-0 flex-1 truncate text-center text-label tabular-nums', muted]">{{ d.label }}</span>
+        <span v-for="(d, i) in data" :key="i" :class="['min-w-0 flex-1 truncate text-center text-label tabular-nums', muted]">{{ d.label }}</span>
       </div>
       <table class="sr-only">
         <tbody>
-          <tr v-for="d in data" :key="d.label">
+          <tr v-for="(d, i) in data" :key="i">
             <th scope="row">{{ d.label }}</th>
             <td>{{ number.format(d.value) }}</td>
           </tr>

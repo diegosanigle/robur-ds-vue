@@ -21,5 +21,5 @@ defineSlots<{
 </script>
 
 <template>
-  <div :class="['rounded-lg', PADDINGS[padding], VARIANTS[variant]]"><slot /></div>
+  <div :class="['wrap-break-word rounded-lg', PADDINGS[padding], VARIANTS[variant]]"><slot /></div>
 </template>
