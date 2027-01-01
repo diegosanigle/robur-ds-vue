@@ -78,7 +78,7 @@ function handleClose() {
         <button
           type="button"
           aria-label="Cerrar"
-          class="grid size-11 shrink-0 place-items-center rounded-pill text-tertiary transition active:scale-95"
+          class="grid size-11 shrink-0 place-items-center rounded-pill text-tertiary transition duration-fast ease-standard active:scale-95"
           @click="emit('close')"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="size-6">

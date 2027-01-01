@@ -42,7 +42,7 @@ Antes de usar un componente, lee su contrato: `useWhen`, `avoidWhen` y `rules` d
 
 ## Tokens
 
-Clases de Tailwind disponibles. No existe ninguna otra clase de color, radio, sombra o tamaño de texto.
+Clases de Tailwind disponibles. No existe ninguna otra clase de color, radio, sombra, duración, curva o tamaño de texto.
 
 | Para | Clases |
 |---|---|
@@ -55,5 +55,6 @@ Clases de Tailwind disponibles. No existe ninguna otra clase de color, radio, so
 | Estilos de texto | `text-display` `text-h1` `text-h2` `text-h3` `text-title` `text-body` `text-sm` `text-control` `text-label` |
 | Radios | `rounded-xs` `rounded-sm` `rounded-md` `rounded-lg` `rounded-xl` `rounded-pill` |
 | Sombras | `shadow-sm` `shadow-md` |
+| Movimiento | `duration-fast` `ease-standard` |
 
 Qué texto puede ir sobre qué fondo: `tokens/contrast.json`.

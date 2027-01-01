@@ -22,7 +22,7 @@ const { label = 'Principal', items, value } = defineProps<BottomNavProps>()
       :aria-current="item.value === value ? 'page' : undefined"
       :class="[
         'flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-md px-3 py-1.5',
-        'text-center text-label transition active:scale-95',
+        'text-center text-label transition duration-fast ease-standard active:scale-95',
         item.value === value ? 'bg-page text-primary' : 'text-tertiary',
       ]"
     >

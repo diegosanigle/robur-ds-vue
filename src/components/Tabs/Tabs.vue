@@ -56,7 +56,7 @@ function onKeydown(event: KeyboardEvent) {
         :aria-controls="tab.value === value && $slots.default ? `${id}-panel` : undefined"
         :tabindex="i === Math.max(active, 0) ? 0 : -1"
         :class="[
-          'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition active:scale-95',
+          'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition duration-fast ease-standard active:scale-95',
           tab.value === value ? 'bg-selected text-on-selected' : 'text-tertiary',
         ]"
         @click="emit('change', tab.value)"

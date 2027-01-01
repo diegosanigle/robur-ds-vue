@@ -31,7 +31,7 @@ const selectable = Boolean(getCurrentInstance()?.vnode.props?.onSelect)
     <button
       v-if="selectable"
       type="button"
-      class="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5 text-left transition active:scale-99"
+      class="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5 text-left transition duration-fast ease-standard active:scale-99"
       @click="emit('select')"
     >
       <span class="flex min-w-0 flex-1 flex-col wrap-break-word">
