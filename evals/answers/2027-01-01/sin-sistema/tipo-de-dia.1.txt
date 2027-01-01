@@ -1,0 +1,20 @@
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-uCaq1c && ls -la && ls node_modules/@robur-ds 2>/dev/null; cat package.json 2>/dev/null</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+</invoke>
+
+<invoke name="Grep">
+<parameter name="pattern">@robur-ds/vue</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/CLAUDE.md</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/Users/diegosanigle/.claude/projects/-private-var-folders-kj-ct-nggss1lz0rl9q69w2stj00000gn-T-robur-eval-uCaq1c/memory/MEMORY.md</parameter>
+</invoke>

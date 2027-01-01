@@ -1,0 +1,9 @@
+No puedo escribir el componente con garantías: no tengo acceso al catálogo de "@robur-ds/vue" (no hay node_modules ni documentación en el directorio de trabajo), y no conozco los nombres ni las props de sus componentes.
+
+Faltan por confirmar estas piezas:
+- Campo de texto (nombre del ejercicio)
+- Campo numérico (series y repeticiones)
+- Botón primario (crear) y botón secundario/ghost (cancelar)
+- Opcional: contenedor de formulario o campo con etiqueta y mensaje de error
+
+Propuesta: indícame los nombres exportados y sus props (o instala el paquete para que pueda leerlo) y entrego el componente usando solo esas piezas, con Tailwind únicamente para el layout. Si alguna no existe, como el campo numérico, lo señalaré en lugar de construirlo a mano.

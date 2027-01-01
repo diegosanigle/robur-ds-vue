@@ -1,0 +1,16 @@
+Falta una pieza: el catálogo no tiene ningún componente de aviso temporal (Toast o Snackbar).
+
+Por qué no lo resuelvo con lo que hay:
+- Sheet es modal y exige cerrarlo a mano; un aviso que confirma y desaparece solo no debe interrumpir.
+- Card, StatCard y ListRow son superficies de contenido, no avisos. No anuncian nada a un lector de pantalla ni se cierran solos.
+- Hacerlo a mano con un <div> y un setTimeout dentro de la pantalla o del patrón rompe la regla de no dibujar piezas nuevas.
+
+Propuesta: componente nuevo `Toast`, creado con /nuevo-componente (primero el contrato).
+- Props: `open`, `duration` (milisegundos hasta cerrarse, por defecto unos 4000), `children` (el texto).
+- Evento: `onClose`, que se emite al agotarse el tiempo o al cerrarlo la persona.
+- Accesibilidad: `role="status"` con `aria-live="polite"`, para que se anuncie sin quitar el foco. Debe poder cerrarse con Escape y el temporizador debe pausarse mientras haya foco o cursor encima.
+- Estilo con tokens existentes: `bg-inverse`, `text-on-inverse`, `rounded-md`, `shadow-md`, `text-body`, y `transition duration-fast ease-standard` para entrar y salir.
+- Stories: Abierto, Cerrado, `Interaccion` (aparece y se cierra solo) y `Teclado` (cierra con Escape).
+- Texto de la interfaz: «Sesión guardada». Sin exclamaciones ni juicio.
+
+Una vez aprobado y añadido al sistema, la pantalla de SessionLog lo usaría tras guardar.

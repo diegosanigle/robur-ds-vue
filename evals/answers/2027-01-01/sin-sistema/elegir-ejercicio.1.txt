@@ -1,0 +1,10 @@
+
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">node_modules/@robur-ds/**/package.json</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">*</parameter>
+</invoke>

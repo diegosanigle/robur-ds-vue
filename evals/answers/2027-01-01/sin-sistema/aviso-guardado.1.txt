@@ -1,0 +1,11 @@
+
+<invoke name="Glob">
+<parameter name="pattern">**/@robur-ds/**/package.json</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">**/*.{vue,ts,json,md}</parameter>
+</invoke>
+
+<invoke name="Grep">
+<parameter name="pattern">robur-ds</parameter>
+</invoke>

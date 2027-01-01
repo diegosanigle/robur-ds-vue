@@ -1,0 +1,12 @@
+Falta una pieza: el sistema no tiene un selector de fecha ni un calendario (no hay DatePicker ni Calendar en el catálogo). No lo dibujo a mano con botones y rejillas propias, porque las reglas prohíben inventar piezas y estilos de control.
+
+Lo más parecido que existe no sirve tal cual:
+- HeatmapYear y HeatmapCell pintan semanas y cuántas sesiones hubo, no se pueden elegir y no llegan al nivel de día.
+- WeekStrip enseña solo los siete días de la semana en curso, y la sesión es pasada.
+- Input es un campo de texto o cifra. Un type="date" nativo abriría el calendario del navegador, pero su contrato no lo contempla.
+
+Propongo:
+1. Un componente nuevo `DatePicker`, con las props `label`, `hint`, `error`, `min` y `max` (para impedir fechas futuras) y `v-model` con la fecha en formato ISO. Puede partir del `<input type="date">` nativo, con el estilo de Input y la misma zona pulsable de 44 px. Si hace falta una cuadrícula propia de mes, haría falta un componente `Calendar` con su contrato y sus tokens.
+2. Una vez exista, integrarlo en el patrón SessionLog como un campo más: «Día de la sesión», con hoy como valor por defecto.
+
+Dime si prefieres que use Input con type="date" como solución provisional o que espere al componente nuevo.

@@ -1,0 +1,12 @@
+Falta información para migrar sin inventar piezas: no tengo acceso al catálogo de "@robur-ds/vue" (ni a node_modules ni a su documentación) y no puedo confirmar qué componentes ni tokens exporta.
+
+Lo que necesito que el sistema tenga, y que no puedo comprobar:
+- Una lista / fila de lista (tipo List / ListItem) con título y subtítulo.
+- Un botón de texto o variante "ghost" para "Editar", con color de acción tomado de un token (sustituye el #C43004 hardcodeado).
+- Un token o componente de divisor para el borde #E5E0DC.
+- Un componente de texto/tipografía con variantes (negrita, secundario/muted, pequeño) para los textos "Sentadillas", "4 series" y "Volumen total: 2480kg".
+
+Propuesta:
+1. Pásame el listado de exports del paquete (por ejemplo `Object.keys(await import('@robur-ds/vue'))`), su documentación, o deja acceso al directorio del paquete.
+2. Con eso genero el componente con <script setup lang="ts">, con props `exercises: { name: string; series: number }[]` y `volume: number`, y el evento `edit` con el ejercicio.
+3. Si alguna de las piezas anteriores no existe en el DS, te lo indico y propongo añadirla al DS, en lugar de recrearla a mano con clases de Tailwind y colores hexadecimales.

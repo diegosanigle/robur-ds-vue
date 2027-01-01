@@ -1,0 +1,17 @@
+Falta una pieza: el catálogo de Robur DS no tiene ningún aviso temporal (toast, snackbar o banner). Ninguno de estos lo cubre:
+- Sheet es una hoja modal que bloquea la pantalla y la cierra la persona, así que no sirve para un aviso que desaparece solo.
+- Card es una superficie estática y no tiene temporizador, ni rol de estado, ni posición fija.
+- ConfirmSheet sirve para pedir confirmación antes de una acción, no para informar de una ya hecha.
+
+Hacerlo a mano con un div, clases propias y un setTimeout rompería la regla «usa lo que hay».
+
+Propuesta: añadir un componente `Toast` (o `Notice`) con estos elementos:
+- Props: `message` (string), `variant` (`success` | `info`), `duration` (ms, 4000 por defecto) y `open` (v-model).
+- Evento `close`, que se emite al cumplirse la duración o al cerrarlo con un botón.
+- Accesibilidad: `role="status"` con `aria-live="polite"`, para que no robe el foco.
+- El temporizador se pausa al pasar el cursor o al enfocar el aviso.
+- Respeta `prefers-reduced-motion`, con tokens de motion para la entrada y la salida.
+- Colores solo con tokens existentes (`bg-inverse` con su texto correspondiente).
+- Texto de ejemplo: «Sesión guardada».
+
+Cuando exista, el patrón SessionLog lo usaría tras «Guardar sesión».

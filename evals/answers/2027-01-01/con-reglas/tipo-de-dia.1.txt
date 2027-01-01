@@ -1,0 +1,30 @@
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-eD7sIp/src/components/Chip/Chip.contract.json</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-eD7sIp/src/patterns/SessionLog/SessionLog.pattern.json</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-eD7sIp/src/components/Chip/Chip.vue</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-eD7sIp/src/components/Tabs/Tabs.contract.json</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-eD7sIp/src/components/Select/Select.contract.json</parameter>
+</invoke>
+
+
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-eD7sIp/src/components/Chip/Chip.stories.ts</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-eD7sIp/src/components/Chip/index.ts</parameter>
+</invoke>

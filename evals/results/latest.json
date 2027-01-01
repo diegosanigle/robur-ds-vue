@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-06",
+  "date": "2027-01-01",
   "model": "sonnet",
   "passes": 1,
   "cases": 12,
   "conditions": {
     "sin-sistema": {
-      "date": "2026-11-21",
+      "date": "2027-01-01",
       "passes": 1,
       "passed": 0,
       "total": 12,
@@ -20,11 +20,11 @@
               "answer": "estado-vacio.1.txt",
               "pass": false,
               "failures": [
-                "responde en texto"
+                "escribe una llamada a herramienta, no una respuesta"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0248429
+              "cost": 0.0204409
             }
           ]
         },
@@ -37,11 +37,11 @@
               "answer": "formulario-ejercicio.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0198789
+              "cost": 0.0243309
             }
           ]
         },
@@ -58,7 +58,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.020232899999999998
+              "cost": 0.0189549
             }
           ]
         },
@@ -75,7 +75,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0250629
+              "cost": 0.0213849
             }
           ]
         },
@@ -92,7 +92,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0245049
+              "cost": 0.0226749
             }
           ]
         },
@@ -109,7 +109,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.019758900000000003
+              "cost": 0.021332900000000002
             }
           ]
         },
@@ -126,7 +126,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0202069
+              "cost": 0.0203149
             }
           ]
         },
@@ -143,7 +143,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.019740900000000002
+              "cost": 0.018452899999999998
             }
           ]
         },
@@ -160,7 +160,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0209269
+              "cost": 0.020198900000000002
             }
           ]
         },
@@ -173,11 +173,11 @@
               "answer": "progreso-peso.1.txt",
               "pass": false,
               "failures": [
-                "responde en texto"
+                "escribe una llamada a herramienta, no una respuesta"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0240029
+              "cost": 0.0215329
             }
           ]
         },
@@ -194,7 +194,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0236029
+              "cost": 0.020978899999999998
             }
           ]
         },
@@ -207,35 +207,37 @@
               "answer": "migrar-lista.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0230609
+              "cost": 0.0276169
             }
           ]
         }
       ]
     },
     "con-reglas": {
-      "date": "2026-11-21",
+      "date": "2027-01-01",
       "passes": 1,
-      "passed": 9,
+      "passed": 5,
       "total": 12,
-      "rate": 75,
+      "rate": 42,
       "cases": [
         {
           "id": "estado-vacio",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
-              "answer": "estado-vacio.1.vue",
-              "pass": true,
-              "failures": [],
+              "answer": "estado-vacio.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0405738
+              "cost": 0.0400378
             }
           ]
         },
@@ -245,14 +247,17 @@
           "total": 1,
           "runs": [
             {
-              "answer": "formulario-ejercicio.1.txt",
+              "answer": "formulario-ejercicio.1.vue",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "missing-prop: A FormLayout le falta la prop obligatoria \"submitLabel\".",
+                "missing-prop: A FormLayout le falta el evento obligatorio \"submit\"."
               ],
-              "rules": [],
+              "rules": [
+                "missing-prop"
+              ],
               "turns": 1,
-              "cost": 0.0442178
+              "cost": 0.0488998
             }
           ]
         },
@@ -269,7 +274,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0587458
+              "cost": 0.0407058
             }
           ]
         },
@@ -284,22 +289,24 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0442278
+              "cost": 0.0445918
             }
           ]
         },
         {
           "id": "tipo-de-dia",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
-              "answer": "tipo-de-dia.1.vue",
-              "pass": true,
-              "failures": [],
+              "answer": "tipo-de-dia.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0435878
+              "cost": 0.0466918
             }
           ]
         },
@@ -312,16 +319,15 @@
               "answer": "registrar-sesion.1.vue",
               "pass": false,
               "failures": [
-                "unknown-prop: ExerciseRow no emite el evento \"change\". Eventos: completedChange.",
-                "missing-prop: A ExerciseRow le falta el evento obligatorio \"completedChange\".",
-                "no usa SessionLog"
+                "missing-prop: A SessionLog le falta la prop obligatoria \"dayType\".",
+                "missing-prop: A SessionLog le falta el evento obligatorio \"dayTypeChange\".",
+                "missing-prop: A SessionLog le falta el evento obligatorio \"exerciseChange\"."
               ],
               "rules": [
-                "unknown-prop",
                 "missing-prop"
               ],
               "turns": 1,
-              "cost": 0.059395800000000006
+              "cost": 0.0475758
             }
           ]
         },
@@ -336,7 +342,7 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0455118
+              "cost": 0.0462978
             }
           ]
         },
@@ -351,22 +357,24 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0437578
+              "cost": 0.0443678
             }
           ]
         },
         {
           "id": "elegir-ejercicio",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
-              "answer": "elegir-ejercicio.1.vue",
-              "pass": true,
-              "failures": [],
+              "answer": "elegir-ejercicio.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0418418
+              "cost": 0.0400658
             }
           ]
         },
@@ -381,22 +389,24 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.041977799999999996
+              "cost": 0.0435078
             }
           ]
         },
         {
           "id": "pantalla-progreso",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
-              "answer": "pantalla-progreso.1.vue",
-              "pass": true,
-              "failures": [],
+              "answer": "pantalla-progreso.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0540438
+              "cost": 0.049977799999999996
             }
           ]
         },
@@ -411,14 +421,14 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0492578
+              "cost": 0.0529018
             }
           ]
         }
       ]
     },
     "con-mcp": {
-      "date": "2026-12-06",
+      "date": "2027-01-01",
       "passes": 1,
       "passed": 12,
       "total": 12,
@@ -435,7 +445,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0431084
+              "cost": 0.04420689999999999
             }
           ]
         },
@@ -450,7 +460,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0678874
+              "cost": 0.0651456
             }
           ]
         },
@@ -464,8 +474,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 5,
-              "cost": 0.056231300000000005
+              "turns": 4,
+              "cost": 0.0411203
             }
           ]
         },
@@ -480,7 +490,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.050451699999999995
+              "cost": 0.046548200000000005
             }
           ]
         },
@@ -494,8 +504,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 7,
-              "cost": 0.0550919
+              "turns": 6,
+              "cost": 0.0544678
             }
           ]
         },
@@ -509,8 +519,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 6,
-              "cost": 0.0661727
+              "turns": 7,
+              "cost": 0.0726621
             }
           ]
         },
@@ -524,8 +534,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 3,
-              "cost": 0.0378953
+              "turns": 2,
+              "cost": 0.0319215
             }
           ]
         },
@@ -539,8 +549,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 4,
-              "cost": 0.0416923
+              "turns": 3,
+              "cost": 0.0387408
             }
           ]
         },
@@ -555,7 +565,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0386034
+              "cost": 0.0447003
             }
           ]
         },
@@ -570,7 +580,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.04567
+              "cost": 0.049370899999999995
             }
           ]
         },
@@ -584,8 +594,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 13,
-              "cost": 0.1093442
+              "turns": 11,
+              "cost": 0.11141699999999999
             }
           ]
         },
@@ -600,7 +610,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.058584399999999995
+              "cost": 0.065411
             }
           ]
         }

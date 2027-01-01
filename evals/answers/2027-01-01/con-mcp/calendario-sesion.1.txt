@@ -1,0 +1,11 @@
+Falta una pieza: el sistema Robur DS no tiene un calendario ni un selector de fecha (DatePicker/Calendar). Lo más cercano son WeekStrip y HeatmapYear, pero solo muestran la semana en curso o el año. No permiten elegir un día pasado. Input solo admite texto o cifras, y Select, Chip y Sheet no sustituyen a un calendario. Hacer la cuadrícula a mano con <button> o estilos propios va contra las reglas del sistema.
+
+Propuesta: añadir un componente `DatePicker` (o `Calendar`) con estas características:
+- Cuadrícula mensual con navegación entre meses, que empiece en lunes y con los textos en español.
+- Props: `modelValue` (fecha ISO), `max` (por defecto hoy, para que solo se puedan elegir días pasados) y `min`.
+- Marca opcional en los días con sesión, como hace WeekStrip.
+- Días futuros deshabilitados, un día seleccionado con el color de acción y anillo de foco.
+- Navegación con teclado por las flechas y `aria-label` con la fecha completa en cada día.
+- Variante dentro de un Sheet para móvil, con el botón «Elegir día».
+
+Mientras tanto, si quieres, puedo montar la pantalla con un Input que reciba la fecha escrita, pero no es un calendario y no cumple lo que pides.
